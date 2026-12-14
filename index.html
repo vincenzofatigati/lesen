@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesen · Comprensione scritta in tedesco</title>
+<meta name="description" content="Allenati a leggere in tedesco, trovare le informazioni e costruire risposte con esempi guidati, esercizi e simulazioni.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#173338;--soft:#46605d;--line:#cfdcd6;--bg:#f4f4ed;--brand:#115c55;--brand2:#e1f3eb;--warm:#fff0c8;--ok:#1d6b3a;--okbg:#e3f4e8;--ko:#9a2a12;--kobg:#fbe7e1}
+body{margin:0 auto;max-width:1280px;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 3% 60px}
+body.big{font-size:21px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line);margin-bottom:18px}
+.logo{font:700 32px Georgia,serif;letter-spacing:-1px}.logo span{color:#c56632}
+nav,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,a.btn,label.btn,select{font:inherit;font-size:.92em;font-weight:600;color:inherit;background:#fff;border:1px solid #9fb8b2;border-radius:11px;padding:9px 14px;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;max-width:100%;text-align:left}
+button:hover,a.btn:hover,label.btn:hover{border-color:var(--brand);background:var(--brand2)}
+button.on,button.go{background:var(--brand);color:#fff;border-color:var(--brand)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #bb5500;outline-offset:2px}
+section,.card{background:#fff;border:1px solid #d5dfd9;border-radius:18px;padding:clamp(16px,2.4vw,30px);margin-top:16px}
+h1,h2,h3{line-height:1.2;margin:8px 0 14px}h1{font:700 clamp(30px,4vw,48px)/1.1 Georgia,serif}h2{font-size:1.3em}h3{font-size:1.08em}
+p{margin:10px 0}
+.tag{font:700 .76rem/1.5 system-ui;letter-spacing:.05em;text-transform:uppercase;color:var(--soft)}
+.mint{background:#dceee5}.note{background:var(--warm);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:.95em}
+.ok{background:var(--okbg);color:var(--ok);border-radius:12px;padding:10px 14px;margin:10px 0}.ko{background:var(--kobg);color:var(--ko);border-radius:12px;padding:10px 14px;margin:10px 0}
+.quiet{color:#48635e;font-size:.92em}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start}
+article{background:#fff;border:1px solid #d5dfd9;border-radius:18px;padding:clamp(16px,2.4vw,30px);margin-top:16px;max-height:80vh;overflow:auto;position:sticky;top:10px}
+.s{cursor:pointer;border-radius:3px;line-height:1.9;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.s:hover{background:#e2eee9}.s.sel{background:#ffe399;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#9c611c}
+.s.good{background:#cdeccf}.s.bad{background:#f6d3c8}
+sup{font:600 .66em system-ui;color:#53716f}
+textarea,input[type=text]{width:100%;font:inherit;color:inherit;padding:10px 12px;border:1px solid #849d98;border-radius:12px;background:#fff}
+textarea{min-height:96px;resize:vertical}
+label.chk{display:flex;gap:10px;align-items:flex-start;margin:8px 0;cursor:pointer}
+label.chk input{width:22px;height:22px;flex:none;margin-top:3px}
+.step{border-left:4px solid var(--brand);padding:2px 0 2px 14px;margin:16px 0}
+.step b.n{color:var(--brand)}
+.chunks{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chunks button{font-weight:500}
+.built{min-height:48px;border:1px dashed #849d98;border-radius:12px;padding:10px 12px;margin:8px 0;background:#fafcfb}
+.books{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:18px 0}
+.books button{flex-direction:column;align-items:flex-start;padding:16px}.books b{font:700 1.25em Georgia,serif}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}.dots button{min-width:46px;justify-content:center;padding:6px 8px}
+table{border-collapse:collapse;width:100%;font-size:.9em}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.kv div{background:#fff;border-radius:12px;padding:12px;border:1px solid var(--line)}.kv b{display:block;font-size:1.4em}
+blockquote{background:#f2f6f4;border-left:4px solid #9fb8b2;margin:10px 0;padding:10px 14px;border-radius:0 10px 10px 0}
+mark{background:#ffe399}
+del{color:#9a2a12}
+#paper{display:none}
+@media(max-width:820px){.grid{display:block}article{position:static;max-height:46vh}body{font-size:17px}h1{font-size:30px}}
+@page{size:A4;margin:15mm}
+@media print{body{background:#fff;color:#000;font:11pt/1.45 Arial,sans-serif;padding:0;max-width:none}header,main,footer{display:none!important}#paper{display:block}#paper section{border:0;padding:4px 0;margin:6px 0;break-inside:avoid}#paper h1{font-size:20pt}#paper h2{font-size:14pt}.new{break-before:page}.line{border-bottom:1px dotted #000;height:22px}}
+
+body{overflow-wrap:anywhere}
+header{margin-bottom:24px}
+.logo{font-size:36px}
+nav button{background:transparent;border-color:transparent}
+nav button.on{background:var(--brand);color:white}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;align-items:center;padding:clamp(20px,3vw,42px)}
+.hero h1{max-width:15ch;font-size:clamp(36px,4.6vw,62px);letter-spacing:-.035em;margin:10px 0 16px}
+.hero .row{margin-top:20px}
+.example{background:#fff;border-radius:14px;padding:18px 22px}
+.example p{font:1.25em/1.35 Georgia,serif;margin:4px 0 14px}
+.example p:last-child{margin-bottom:0}
+.example strong{color:var(--brand);border-bottom:2px solid currentColor}
+summary{cursor:pointer;color:var(--brand);padding:.35rem 0}
+.grid>*{min-width:0}
+.books{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr))}
+.choices{display:grid;gap:10px;margin-bottom:12px}
+.choices button{padding:12px 16px}
+.questions button{padding:8px 12px}
+#currentStep:focus{outline:none}
+.endTotal{justify-content:space-between;margin-top:18px}
+footer{font-size:.92em;margin-top:28px;padding-top:12px;border-top:1px solid var(--line)}
+footer button{background:transparent}
+#status{min-height:1.4em}
+.person{table-layout:fixed}
+.person td,.person th{padding:6px 4px}
+#read blockquote{background:white}
+#read:focus{outline:2px solid var(--brand)}
+.readJump{display:none}
+@media(max-width:820px){
+  header{gap:6px;margin-bottom:12px;padding:8px 0 10px}
+  nav{order:3;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;width:100%}
+  nav button{justify-content:center;padding:5px 1px;font-size:clamp(13px,3.8vw,16px)}
+  .hero{grid-template-columns:1fr;gap:18px}
+  .hero h1{max-width:none}
+  .hero .row{gap:6px}
+  .example{padding:14px 16px}
+  .readJump{display:inline-flex}
+  .questions{gap:4px}
+  .questions button{font-size:.86em;padding:6px 8px}
+  .person{font-size:.83em}
+  article{max-height:42vh}
+}
+@media print{.kv{grid-template-columns:repeat(2,1fr)}.person{font-size:10pt}#paper p{margin:5px 0}}
+</style>
+</head>
+<body>
+<header><div class="logo">lesen<span>.</span></div><nav id="nav" aria-label="Sezioni"></nav><button id="fontBtn" aria-label="Testo ingrandito" onclick="toggleBig()" aria-pressed="false">A− / A+</button></header>
+<main id="m" tabindex="-1"></main>
+<footer><details><summary>Testi e fonti</summary>
+<p>Le letture 01–09, 12 e 13 sono testi didattici originali. Le storie di Mira, Daniel e Nora prendono spunto da esperienze universitarie e includono dettagli di fantasia.</p>
+<p>Le letture 10 e 11 rimandano ai resoconti del Ludwig-Erhard-Berufskolleg di Paderborn. Per aprirli serve una connessione a Internet.</p>
+<div id="sources" class="row"></div></details>
+<details><summary>Risposte salvate su questo dispositivo</summary>
+<p>Le risposte alle letture e i progressi in Palestra restano in questo browser. Se condividi il dispositivo, puoi stampare il riepilogo e poi cancellare i dati.</p>
+<button onclick="resetAll()">Cancella i miei dati</button></details>
+<p id="status" class="quiet" role="status"></p></footer>
+<div id="paper"></div>
+<script>
+'use strict';
+/* ===================== DATI ===================== */
+const RAW=`@anna|Anna • Galway|G|vicino alla prova (frasi un po’ più lunghe)
+P Ich habe mich für ein Praktikum im Ausland entschieden, weil ich schon lange den Wunsch hatte, einige Monate in einem anderen Land zu verbringen. Besonders interessant fand ich Irland, da ich mich seit meiner Kindheit für die irische Musik und die Landschaft der Insel interessierte. Außerdem hatte ich bereits in der Schule angefangen, Englisch zu lernen, und wollte meine Sprachkenntnisse verbessern.
+P Über einen Bekannten meiner Eltern habe ich nach ungefähr zwei Monaten eine Praktikumsstelle in Galway gefunden. Die Stadt liegt an der Westküste Irlands und ist besonders bei jungen Menschen und Touristen beliebt. Ich habe dort bei einer Organisation gearbeitet, die sich um den Schutz von Tieren kümmert. Viele der Tiere, die in dieser Einrichtung leben, wurden von ihren Besitzern ausgesetzt.
+P Meine Aufgaben hatten allerdings nur wenig mit der direkten Versorgung der Tiere zu tun. Ich war hauptsächlich für die Öffentlichkeitsarbeit verantwortlich. Zusammen mit zwei Mitarbeitern habe ich Informationen über die Tiere gesammelt, Fotos gemacht und kurze Texte für die Webseite geschrieben. Außerdem haben wir einen Informationsabend organisiert, um neue freiwillige Helfer zu finden.
+P Am Anfang hatte ich einige Schwierigkeiten, meine Kollegen zu verstehen, weil sie sehr schnell und mit einem starken irischen Akzent sprachen. Nach einigen Wochen konnte ich den Gesprächen aber viel besser folgen. Beim Sprechen machte ich noch viele Fehler, trotzdem hatte ich immer weniger Angst, auf Englisch zu antworten.
+P Während meines Aufenthalts habe ich bei einer Gastfamilie gewohnt. Für mein Zimmer musste ich nichts bezahlen, aber das Essen musste ich selbst finanzieren. Da ich für meine Arbeit kein Geld bekommen habe, hatte ich vor der Reise einige Monate in einem Restaurant gearbeitet. Ohne diese Ersparnisse hätte ich das Praktikum wahrscheinlich nicht machen können.
+P Besonders schön waren die Ausflüge, die ich am Wochenende mit anderen Praktikanten gemacht habe. Ich möchte unbedingt noch einmal nach Irland fahren, um auch den Norden der Insel kennenzulernen und meine neuen Freunde wiederzusehen.
+G Bekannter = conoscente · Schutz = protezione · Einrichtung = struttura · Besitzer = proprietario · aussetzen = abbandonare · Versorgung = cura · Öffentlichkeitsarbeit = comunicazione con il pubblico · freiwillig = volontario · Ersparnisse = risparmi
+V F|Anna si dedicava soprattutto alla cura diretta degli animali.|Distingui il compito di Anna dalla missione dell’ente. Cerca hauptsächlich.|direkten Versorgung;hauptsächlich
+V R|Anna si interessa alla musica irlandese fin da bambina.|Seit indica quando è iniziato l’interesse.|seit meiner Kindheit
+V F|La famiglia offriva gratuitamente vitto e alloggio.|Aber separa due condizioni diverse.|Für mein Zimmer
+V F|Ha trovato il posto in meno di una settimana.|Confronta settimane e mesi.|ungefähr zwei Monaten
+V R|Anna ha collaborato a una serata informativa.|Wir include chi racconta.|einen Informationsabend
+V F|Galway si trova sulla costa orientale.|West o Ost? Cerca la parola che finisce in -küste.|Westküste
+D 1|Hat Anna für ihr Praktikum Geld bekommen?|Nein, / sie / hat / für ihre Arbeit / kein Geld / bekommen.|No: nessun compenso|kein Geld bekommen
+D 2|Wie gut konnte Anna ihre Kollegen am Anfang verstehen? Und später?|Am Anfang / hatte sie / Schwierigkeiten. / Nach einigen Wochen / konnte sie / den Gesprächen / besser folgen.|all’inizio: difficoltà;dopo qualche settimana: capiva meglio|einige Schwierigkeiten;viel besser folgen
+I 1|Di chi si occupa l’organizzazione?|Degli animali: li protegge. Molti sono stati abbandonati.|animali / protezione degli animali|Schutz von Tieren|L’organizzazione si occupa di …
+I 1|Come si è procurata i soldi per il soggiorno?|Prima di partire ha lavorato alcuni mesi in un ristorante.|lavoro precedente in un ristorante|in einem Restaurant gearbeitet|Prima di partire, Anna …
+I 3|Spiega nel modo più completo possibile di che cosa si è occupata Anna durante il tirocinio.|si occupava della comunicazione con il pubblico;raccoglieva informazioni, faceva foto e scriveva testi per il sito;ha organizzato una serata per trovare nuovi volontari|Öffentlichkeitsarbeit;Fotos gemacht;einen Informationsabend|curava ogni giorno gli animali;vendeva i biglietti per i concerti
+
+@lukas|Lukas • Valencia|G|leggermente più difficile: inizio non cronologico
+P Als ich am ersten Montag kurz vor sieben vor dem Hotel stand, waren die Türen noch geschlossen. Erst nach zehn Minuten bemerkte ich den kleinen Eingang an der Seite, den alle Mitarbeiter benutzten. Dort wartete bereits meine Kollegin Marta, die mir in den nächsten sechs Wochen zeigen sollte, wie ein großes Hotel funktioniert.
+P Eigentlich wollte ich mein Praktikum in Madrid machen, weil mein älterer Bruder dort studiert hatte. Auf meine drei Bewerbungen bekam ich jedoch keine einzige Antwort. Eine Lehrerin gab mir schließlich die Adresse eines Hotels in Valencia, das regelmäßig Jugendliche aus unserer Schule aufnimmt. Schon zwei Tage nach unserem ersten Telefongespräch hatte ich eine Zusage.
+P Im Hotel gab es eine eigene Küche, in der jeden Morgen das Frühstück für fast zweihundert Personen vorbereitet wurde. Ich selbst arbeitete ausschließlich an der Rezeption. Dort überprüfte ich die Reservierungen und erklärte neuen Gästen den Weg zu ihren Zimmern. Für Familien mit Kindern stellte ich außerdem eine Liste mit Ausflugszielen zusammen, die man auch ohne Auto erreichen konnte.
+P Besonders schwer fiel mir anfangs das Telefonieren, denn am Telefon konnte ich die Gesichter der Gäste nicht sehen. Deshalb schrieb ich mir einige nützliche Fragen auf einen Zettel, der immer neben dem Telefon lag. In der letzten Woche konnte ich die meisten Anrufe schon ohne diese Hilfe beantworten.
+P Ein Zimmer im Hotel wäre für mich zu teuer gewesen. Stattdessen teilte ich mir eine kleine Wohnung mit einem Studenten, den mein Bruder aus Madrid kannte. Die Miete bezahlte ich selbst, während ich an Arbeitstagen kostenlos im Hotel zu Mittag essen durfte.
+P Am letzten Abend schenkte mir Marta ein kleines Buch mit Fotos von Orten, die auf meiner Liste standen. Erst auf der Rückfahrt fiel mir auf, dass ich selbst nur zwei davon besucht hatte. Im nächsten Sommer möchte ich deshalb als Gast zurückkommen und endlich die anderen Orte entdecken.
+G Eingang = ingresso · Bewerbung = candidatura · Zusage = risposta positiva · ausschließlich = esclusivamente · überprüfen = controllare · Ausflugsziel = meta di una gita · Miete = affitto
+V F|Lukas lavorava anche in cucina.|Controlla il valore di ausschließlich.|ausschließlich an der Rezeption
+V R|All’inizio Lukas voleva fare il tirocinio a Madrid.|Eigentlich introduce il progetto iniziale.|Eigentlich wollte ich
+V R|Nei giorni di lavoro il pranzo era gratuito.|Controlla a quale pasto si riferisce kostenlos.|zu Mittag essen
+V R|Una docente gli ha dato il contatto dell’albergo.|Segui chi fornisce l’indirizzo.|Eine Lehrerin gab
+V F|Lukas dormiva in albergo.|Wäre indica un’ipotesi. Leggi anche la frase con Stattdessen.|zu teuer gewesen;Stattdessen teilte
+V R|Le mete della lista erano raggiungibili senza automobile.|Ohne indica ciò che non serve.|ohne Auto
+D 1|Musste Lukas nach dem Telefonat lange auf die Zusage warten?|Nein, / schon zwei Tage / nach dem Telefongespräch / hatte / er / eine Zusage.|No: solo due giorni|Schon zwei Tage
+D 2|Was half Lukas zuerst beim Telefonieren? Und wie war es in der letzten Woche?|Zuerst / half ihm / ein Zettel / mit nützlichen Fragen. / In der letzten Woche / konnte er / die meisten Anrufe / ohne Hilfe / beantworten.|prima: foglietto con domande;ultima settimana: quasi tutte le chiamate senza aiuto|auf einen Zettel;ohne diese Hilfe
+I 1|Perché telefonare era difficile?|Al telefono non poteva vedere il volto degli ospiti.|non vedeva il volto degli ospiti|Gesichter der Gäste|Telefonare era difficile perché …
+I 1|Con chi abitava?|Con uno studente che suo fratello conosceva.|uno studente conosciuto dal fratello|mit einem Studenten|Lukas abitava con …
+I 3|Spiega nel modo più completo possibile che cosa faceva Lukas alla reception.|controllava le prenotazioni;spiegava ai nuovi ospiti la strada per le camere;preparava per le famiglie una lista di gite raggiungibili senza auto|überprüfte ich die Reservierungen;Liste mit Ausflugszielen|preparava la colazione per gli ospiti;accompagnava le famiglie nelle gite
+
+@sofie|Sofie • Nantes|G|leggermente più difficile: inizio con ricordo
+P Von meinem ersten Besuch in Nantes ist mir vor allem ein Geräusch in Erinnerung geblieben. Es war das laute Lachen der Kinder, die in der Stadtbibliothek eine Geschichte hörten. Damals war ich mit meiner Klasse für eine Woche in Frankreich und konnte selbst kaum ein Wort verstehen. Vier Jahre später bin ich für ein Praktikum in genau diese Bibliothek zurückgekehrt.
+P In der Zwischenzeit hatte ich an einem Französischkurs teilgenommen und regelmäßig französische Filme mit Untertiteln gesehen. Beim Lesen fühlte ich mich deshalb ziemlich sicher, beim Sprechen fehlte mir aber oft der Mut. Ich hoffte, dass sich das ändern würde, wenn ich jeden Tag mit Besuchern sprechen müsste.
+P In den ersten beiden Wochen durfte ich nur im Büro arbeiten, weil der große Lesesaal gerade renoviert wurde. Ich sortierte die Briefe der Schulen und trug die Termine für die Klassenbesuche in einen Kalender ein. Erst als der Saal wieder geöffnet war, konnte ich die Kinder persönlich begrüßen.
+P Jeden Mittwoch las ein Schauspieler den jüngsten Besuchern eine Geschichte vor. Meine Arbeit dafür begann schon am Dienstag: Ich suchte passende Bilder für die Geschichte. Am Mittwoch verteilte ich diese Bilder an die Kinder und bat sie nach dem Vorlesen, die Bilder in die richtige Reihenfolge zu bringen. So konnten auch Kinder mitmachen, die noch nicht lesen konnten.
+P Da meine Tante am anderen Ende der Stadt wohnt, hätte ich jeden Morgen fast eine Stunde mit dem Bus fahren müssen, wenn ich bei ihr gewohnt hätte. Ich entschied mich deshalb für ein Zimmer im Studentenwohnheim direkt gegenüber der Bibliothek. Meine Tante besuchte ich sonntags zum Mittagessen.
+P Am letzten Tag fragte mich eine Mutter, ob ich ihrer Tochter ein Buch empfehlen könnte. Erst zu Hause merkte ich, dass ich ihr mehrere Minuten lang auf Französisch geantwortet hatte, ohne vorher im Kopf jeden Satz zu übersetzen. Darüber habe ich mich mehr gefreut als über das gute Zeugnis.
+G Geräusch = rumore · Untertitel = sottotitoli · Mut = coraggio · Lesesaal = sala di lettura · eintragen = registrare · Reihenfolge = sequenza · Studentenwohnheim = residenza per studenti
+V R|Cercava le immagini il giorno prima della lettura del mercoledì.|Confronta Dienstag e Mittwoch.|schon am Dienstag
+V F|Ha iniziato il corso di francese dopo il tirocinio.|In der Zwischenzeit collega le due visite.|In der Zwischenzeit
+V F|Sofie ha alloggiato dalla zia.|Distingui la possibilità (hätte … müssen) dalla scelta (entschied mich).|Studentenwohnheim direkt
+V R|Sofie era già stata a Nantes con la classe.|Damals rimanda alla prima visita.|Damals war ich
+V F|Fin dal primo giorno lavorava a contatto con i bambini in sala.|Nur limita le attività delle prime settimane.|nur im Büro
+V R|Poteva partecipare anche chi ancora non sapeva leggere.|Auch include un altro gruppo.|noch nicht lesen
+D 1|Hat Sofie selbst mittwochs die Geschichten vorgelesen?|Nein, / ein Schauspieler / hat / die Geschichten / vorgelesen.|No: leggeva un attore|las ein Schauspieler
+D 2|Wie fühlte sich Sofie anfangs beim Sprechen? Was gelang ihr am letzten Tag?|Anfangs / fehlte ihr / oft der Mut. / Am letzten Tag / hat sie / mehrere Minuten / auf Französisch / geantwortet.|all’inizio: le mancava il coraggio;ultimo giorno: ha risposto per minuti in francese|fehlte mir aber oft der Mut;mehrere Minuten lang
+I 1|Perché all’inizio lavorava in ufficio?|Perché la sala di lettura era in ristrutturazione.|lavori nella sala di lettura|gerade renoviert|Lavorava in ufficio perché …
+I 1|Perché ha scelto la residenza per studenti?|Era di fronte alla biblioteca. Dalla zia avrebbe viaggiato quasi un’ora in autobus.|vicinanza / evitava un lungo viaggio|fast eine Stunde;Studentenwohnheim direkt|Ha scelto la residenza perché …
+I 3|Spiega nel modo più completo possibile il lavoro di Sofie con le immagini.|il martedì cercava immagini adatte alla storia;il mercoledì le distribuiva ai bambini;dopo la lettura chiedeva ai bambini di metterle in ordine|schon am Dienstag;verteilte ich diese Bilder|leggeva lei stessa la storia ai bambini;disegnava le immagini con i bambini
+
+@paul|Paul • Graz|M|leggermente più difficile: più subordinate
+P Zwei Stunden vor der Abfahrt bekam ich eine Nachricht aus Graz, die meine Pläne völlig veränderte. Der kleine Fahrradladen, in dem ich ein Praktikum machen sollte, musste wegen eines Wasserschadens für mehrere Wochen schließen. Zum Glück hatte die Besitzerin schon mit einem Verein gesprochen, der in der Nähe eine offene Werkstatt betreibt. Dort durfte ich am nächsten Morgen anfangen.
+P Wer ein kaputtes Fahrrad hat, kann es in dieser Werkstatt unter Anleitung selbst reparieren. Für die Benutzung der Werkzeuge verlangt der Verein kein Geld. Nur wenn man ein neues Teil braucht, muss man dafür bezahlen. An zwei Nachmittagen in der Woche gibt es außerdem besondere Kurse für Jugendliche, die zum ersten Mal ein eigenes Fahrrad besitzen.
+P Da ich zu Hause schon oft mit meinem Vater an unseren Rädern gearbeitet hatte, hielt ich mich für ziemlich erfahren. Gleich am ersten Tag merkte ich aber, wie schwer es war, jemandem eine Reparatur zu erklären, ohne ihm die Arbeit abzunehmen. Meine Kollegin Eva zeigte mir, wie man mit einer einfachen Frage mehr erreichen kann als mit einer langen Erklärung.
+P Später durfte ich einen Nachmittag für eine Schulklasse vorbereiten. Zuerst fragte ich die Lehrerin, wie viele Kinder kommen würden. Danach stellte ich für jede Gruppe eine Kiste mit Werkzeugen zusammen und zeichnete auf einem großen Blatt die wichtigsten Teile eines Fahrrads. Die eigentliche Leitung des Kurses übernahm Eva, während ich von Tisch zu Tisch ging und Fragen beantwortete.
+P Meine Unterkunft lag nur drei Kilometer von der Werkstatt entfernt. In der ersten Woche fuhr ich trotzdem jeden Morgen mit der Straßenbahn, weil mein eigenes Rad noch bei meinen Eltern stand. Ab der zweiten Woche konnte ich mir kostenlos ein Fahrrad vom Verein ausleihen.
+P Obwohl der Laden kurz vor meiner Abreise wieder öffnete, blieb ich bis zum Schluss in der Werkstatt. Wenn ich später selbst einen Laden habe, möchte ich dort auch solche Nachmittage anbieten.
+G Wasserschaden = danno causato dall’acqua · Verein = associazione · Werkstatt = officina · Anleitung = guida, istruzioni · Werkzeug = attrezzo · Leitung = direzione · ausleihen = prendere in prestito
+V F|Paul ha diretto il corso per la classe.|Individua il soggetto di übernahm.|Leitung des Kurses
+V R|I visitatori riparano da sé le biciclette con una guida.|Selbst si riferisce a chi porta la bici.|unter Anleitung
+V F|Quando il negozio ha riaperto, Paul è tornato a lavorare lì.|Obwohl introduce un fatto inatteso.|Obwohl der Laden
+V F|Il negozio ha chiuso per mancanza di clienti.|Wegen introduce il motivo.|Wasserschadens
+V R|Per due pomeriggi a settimana ci sono corsi per ragazzi.|Controlla frequenza e destinatari.|An zwei Nachmittagen
+V F|Anche i pezzi nuovi sono sempre gratuiti.|Verifica l’eccezione introdotta da nur wenn.|Nur wenn man
+D 1|Musste man für die Werkzeuge bezahlen?|Nein, / der Verein / verlangt / für die Werkzeuge / kein Geld.|No: gli attrezzi sono gratuiti|verlangt der Verein kein Geld
+D 2|Wie kam Paul in der ersten Woche zur Arbeit? Und ab der zweiten Woche?|In der ersten Woche / fuhr er / mit der Straßenbahn. / Ab der zweiten Woche / hatte er / ein Fahrrad / vom Verein.|prima settimana: tram;dalla seconda: bici in prestito dall’associazione|mit der Straßenbahn;Ab der zweiten Woche
+I 1|Che cosa trovava difficile quando spiegava una riparazione?|Spiegare senza fare il lavoro al posto dell’altra persona.|spiegare senza fare il lavoro al posto dell’altro|ohne ihm die Arbeit abzunehmen|Era difficile spiegare senza …
+I 1|Perché all’inizio non usava la sua bici?|Perché era ancora a casa dei genitori.|bici dai genitori|noch bei meinen Eltern|Non usava la sua bici perché …
+I 3|Spiega nel modo più completo possibile come Paul ha preparato il pomeriggio per la classe.|ha chiesto all’insegnante quanti bambini sarebbero venuti;ha preparato una cassetta di attrezzi per ogni gruppo;ha disegnato su un grande foglio le parti principali della bici|wie viele Kinder;eine Kiste mit Werkzeugen|ha diretto il corso al posto di Eva;ha comprato biciclette nuove per i bambini
+
+@lea|Lea • Montréal|M|leggermente più difficile: frasi lunghe, inizio con ricordo
+P Als ich nach drei Monaten in Kanada meinen Koffer packte, fand ich ganz unten ein kleines Heft mit französischen Wörtern. Auf den ersten Seiten standen fast nur Namen von Obst und Gemüse, auf den letzten dagegen ganze Sätze, die mir Kunden auf dem Markt beigebracht hatten. Daran konnte ich besser als an jeder Note erkennen, was ich in diesem Sommer gelernt hatte.
+P Meine Mutter war früher einmal in Montréal gewesen und hatte mir erzählt, dass dort viele Menschen Französisch sprechen. Genau deshalb hatte ich mich für diese Stadt entschieden, obwohl ich in Englisch bisher deutlich bessere Noten hatte. Eine Freundin meiner Mutter vermittelte mir einen Platz bei einem Betrieb, der Gemüse aus der Umgebung auf einem Markt in der Stadt verkauft.
+P Dreimal pro Woche holten wir morgens die bestellten Waren bei verschiedenen Bauern ab. Bevor die ersten Kunden kamen, musste ich die Produkte wiegen, die Preise auf kleine Schilder schreiben und die leeren Kisten hinter dem Stand aufeinanderstellen. Für das Geld war immer mein Kollege Henri zuständig, der schon seit zehn Jahren auf diesem Markt arbeitete.
+P Eines Tages fragte mich eine ältere Kundin nach einem Gemüse, dessen Namen ich noch nie gehört hatte. Statt sofort Henri zu rufen, bat ich sie, mir zu beschreiben, wie es aussah. Als sie mit den Händen die Form zeigte, wusste ich plötzlich, was sie meinte. Seit diesem Tag habe ich viel öfter nachgefragt, wenn ich etwas nicht verstanden habe.
+P Im ersten Monat brachte ich mir jeden Tag etwas zu essen mit. Später durfte ich mittags in einem kleinen Café neben dem Markt essen, ohne dafür zu bezahlen. Die Besitzerin bekam dafür von uns frisches Gemüse, das sie für ihre Suppen verwendete.
+P Heute liegt das Heft auf meinem Schreibtisch, gleich neben dem Computer. Wenn ich Henri am Sonntag eine Nachricht schreibe, schaue ich manchmal hinein und muss über die Zeichnungen lachen, mit denen ich mir anfangs geholfen habe.
+G Heft = quaderno · Umgebung = dintorni · Betrieb = azienda · wiegen = pesare · Schild = cartello · Stand = bancarella · zuständig = responsabile
+V R|La verdura proveniva dalla zona.|Umgebung indica i dintorni.|aus der Umgebung
+V R|In cambio dei pranzi il locale riceveva verdure.|Dafür indica uno scambio.|frisches Gemüse, das sie
+V R|Verso la fine del quaderno ci sono frasi complete.|Auf den letzten riprende Seiten.|auf den letzten dagegen
+V F|Lea ha subito chiamato Henri quando non ha capito.|Statt indica l’alternativa scartata.|Statt sofort Henri
+V F|Lea aveva voti migliori in francese che in inglese.|Verifica la lingua associata a bessere Noten.|deutlich bessere Noten
+V F|Di solito Lea incassava i soldi.|Controlla chi era zuständig.|Für das Geld
+D 1|Holten sie die Waren jeden Tag ab?|Nein, / sie holten / die Waren / dreimal pro Woche / ab.|No: tre volte a settimana|Dreimal pro Woche
+D 2|Wie organisierte Lea ihr Mittagessen im ersten Monat? Und später?|Im ersten Monat / brachte sie / etwas zu essen / mit. / Später / durfte sie / im Café / essen, / ohne zu bezahlen.|primo mese: portava il cibo da casa;poi: pranzo gratuito al caffè|jeden Tag etwas zu essen;ohne dafür zu bezahlen
+I 1|Perché Lea ha scelto Montréal?|Perché lì molte persone parlano francese.|in città si parla molto francese|viele Menschen Französisch;Genau deshalb|Ha scelto Montréal perché …
+I 1|Come ha capito quale verdura cercava la cliente?|Le ha chiesto di descriverla. Quando la cliente ha mostrato la forma con le mani, ha capito.|descrizione o gesto della cliente|zu beschreiben;mit den Händen|Lea ha capito quando …
+I 3|Spiega nel modo più completo possibile che cosa faceva Lea prima dell’arrivo dei clienti.|pesava i prodotti;scriveva i prezzi su piccoli cartelli;impilava le cassette vuote dietro la bancarella|die Produkte wiegen|incassava i soldi dei clienti;preparava le zuppe per il caffè
+
+@jonas|Jonas • Brighton|M|leggermente più difficile: molte subordinate
+P „Können wir heute trotzdem ans Meer gehen?“, fragten die Jugendlichen. Diese Frage hörte ich an einem Freitag im Juli bestimmt zwanzigmal, während ich am Eingang einer Sprachschule in Brighton stand und auf eine Gruppe italienischer Schüler wartete. Es regnete so stark, dass wir den geplanten Spaziergang am Strand absagen mussten. Zum Glück hatte ich schon am Abend vorher eine andere Möglichkeit gefunden.
+P Seit Beginn meines Praktikums war ich für das Freizeitprogramm am Freitagnachmittag mitverantwortlich. Den Englischunterricht am Vormittag übernahmen dagegen die Lehrer der Schule. Da ich später vielleicht selbst Lehrer werden möchte, durfte ich zweimal im Unterricht sitzen und beobachten, wie die Jugendlichen in kleinen Gruppen arbeiteten.
+P Für unseren ersten Ausflug hatte ich ein Museum außerhalb der Stadt ausgesucht. Erst an der Bushaltestelle merkte ich, dass drei Schüler ihre Fahrkarten zu Hause vergessen hatten. Bis wir neue Karten gekauft hatten, war der Bus schon weg. Seitdem bat ich alle Teilnehmer, mir ihre Karten zu zeigen, bevor wir das Schulgebäude verließen.
+P An jenem regnerischen Freitag blieben wir in der Schule und machten aus drei Klassenzimmern eine kleine Stadt. In einem Zimmer konnte man auf Englisch ein Hotelzimmer buchen, im zweiten etwas zu essen bestellen und im dritten nach dem Weg fragen. Ich hatte die passenden Karten mit den Rollen geschrieben und die Räume mit Schildern versehen. Zwei Lehrer spielten mit, obwohl ihr Unterricht längst zu Ende war.
+P Übernachtet habe ich bei einem älteren Ehepaar, das selbst einmal eine Sprachschule geleitet hatte. Beim Abendessen erzählte ich oft von meinen Plänen für die nächste Woche. Die Idee mit der kleinen Stadt kam übrigens von meiner Gastmutter, als wir am Donnerstag gemeinsam den Wetterbericht sahen.
+P Am Ende des Monats durften alle Schüler ihre Lieblingsaktivität wählen. Zu meiner Überraschung bekam die kleine Stadt mehr Stimmen als der Ausflug nach London, für den wir fast drei Wochen lang alles vorbereitet hatten.
+G trotzdem = lo stesso · absagen = annullare · Freizeitprogramm = programma del tempo libero · beobachten = osservare · Fahrkarte = biglietto · versehen mit = dotare di · Ehepaar = coppia sposata · Stimme = voto
+V R|Il gruppo ha perso l’autobus.|Quando hanno finito l’acquisto, il bus dov’era?|schon weg
+V F|Jonas teneva le lezioni del mattino.|Übernehmen qui significa occuparsi di un’attività: chi se ne occupava?|Englischunterricht am Vormittag
+V R|L’idea della piccola città è venuta alla persona che lo ospitava.|Distingui chi ha avuto l’idea e chi l’ha realizzata.|Die Idee mit der kleinen Stadt
+V R|La passeggiata in spiaggia è stata annullata per il maltempo.|So stark, dass … introduce la conseguenza.|Es regnete so stark
+V F|Londra ha ottenuto più voti del gioco in classe.|Individua i due termini del paragone mehr … als.|mehr Stimmen
+V R|Ha assistito a due lezioni come osservatore.|Distingui osservare da insegnare.|zweimal im Unterricht
+D 1|Hat Jonas allein in einer Wohnung gewohnt?|Nein, / er hat / bei einem älteren Ehepaar / gewohnt.|No: presso una coppia anziana|älteren Ehepaar
+D 2|Was hatten drei Schüler vergessen? Was machte Jonas danach vor jedem Ausflug?|Sie hatten / ihre Fahrkarten / vergessen. / Danach / bat er / alle Teilnehmer, / ihm ihre Karten / zu zeigen.|biglietti dimenticati;poi controllava i biglietti di tutti prima di uscire|Fahrkarten zu Hause;Seitdem bat ich
+I 1|Perché voleva osservare le lezioni?|Perché forse in futuro vuole diventare insegnante.|possibile professione di insegnante|selbst Lehrer werden|Voleva osservare le lezioni perché …
+I 1|Quali materiali ha preparato per il gioco?|Le schede con i ruoli e i cartelli per le aule.|schede dei ruoli e cartelli|Karten mit den Rollen|Per il gioco ha preparato …
+I 3|Spiega nel modo più completo possibile che cosa potevano fare gli studenti nella «piccola città».|prenotare in inglese una camera d’albergo;ordinare da mangiare;chiedere indicazioni stradali|ein Hotelzimmer buchen|visitare un museo fuori città;fare una passeggiata sulla spiaggia
+
+@mira|Mira • Lione|A|più difficile: ipotesi (hätte … müssen), ricordo iniziale
+P Vier Monate lang hatte ich jeden Morgen vor dem Frühstück meine Nachrichten gelesen, ohne die Antwort zu finden, auf die ich so gespannt wartete. Als ich im Oktober endlich eine Zusage aus Lyon bekam, hatte ich die Hoffnung auf ein Praktikum in Frankreich schon fast aufgegeben. Zwei andere Institute hatten mir vorher geschrieben, dass sie mir leider keinen Platz anbieten konnten.
+P Vom Goethe-Institut hatte ich zum ersten Mal während meiner Zeit als Fremdsprachenassistentin in Frankreich gehört. Erst drei Jahre später habe ich mich über ein Formular im Internet beworben. Neben meinem Lebenslauf musste ich einen Brief vorbereiten, in dem ich erklärte, warum ich gerade dort arbeiten wollte.
+P Nach der Zusage begann die Suche nach einer Unterkunft für Januar und Februar. Eine Mitarbeiterin bot mir an, im Institut einen Zettel mit meiner Telefonnummer aufzuhängen. Tatsächlich rief mich bald eine Frau an, die ein Zimmer vermieten wollte. Von ihrer Wohnung aus hätte ich allerdings zweimal umsteigen müssen, um zur Arbeit zu kommen. Schließlich fand ich über eine Internetseite ein Zimmer in einer Wohngemeinschaft, von der aus ich zu Fuß zum Institut gehen konnte.
+P Dort half ich bei der Vorbereitung einer Filmreihe für französische Schulklassen. Ich sah mir zuerst mehrere kurze Filme auf Deutsch an und suchte für jede Altersgruppe einen passenden Film aus. Anschließend schrieb ich zu jedem Film drei Fragen, die die Schüler nach dem Besuch im Unterricht besprechen konnten. Die Gespräche mit den Klassen führten später ihre eigenen Lehrer.
+P In meiner ersten Woche war ich abends so müde, dass ich meistens sofort nach dem Essen ins Bett ging. Im Februar hatte ich wieder genug Energie, um mit meinen Mitbewohnerinnen regelmäßig ins Kino zu gehen. Ausgerechnet den deutschen Film, den ich für die älteste Gruppe ausgewählt hatte, haben wir uns zusammen noch einmal angesehen, diesmal allerdings mit französischen Untertiteln, damit alle der Geschichte folgen konnten.
+G Zusage = risposta positiva · aufgeben = abbandonare · Lebenslauf = curriculum · vermieten = dare in affitto · umsteigen = cambiare mezzo · Wohngemeinschaft (WG) = appartamento condiviso · Filmreihe = rassegna · auswählen = scegliere
+V F|Mira conduceva le discussioni degli studenti dopo i film.|Riconosci a chi si riferisce ihre eigenen.|ihre eigenen Lehrer
+V F|Si è candidata spedendo una lettera per posta.|Cerca il mezzo usato per candidarsi.|Formular im Internet
+V F|Tutti e tre gli istituti hanno accettato Mira.|Leggi la risposta degli altri due.|Zwei andere Institute
+V R|Nel secondo mese usciva spesso con le coinquiline.|Collega Februar al periodo del soggiorno.|Im Februar
+V F|La signora che ha telefonato cercava una stanza per sé.|Vermieten descrive chi offre una stanza.|Zimmer vermieten
+V R|Mira aveva già lavorato in Francia come assistente linguistica.|Während indica il periodo in cui ha sentito parlare dell’istituto.|Fremdsprachenassistentin
+D 1|Hat Mira die Zusage schon im Sommer bekommen?|Nein, / sie hat / die Zusage / erst im Oktober / bekommen.|No: solo a ottobre|im Oktober
+D 2|Warum hat Mira das Zimmer der Frau nicht genommen? Wie kam sie dann zur Arbeit?|Sie hätte / zweimal / umsteigen müssen. / Von der Wohngemeinschaft / ging sie / zu Fuß / zum Institut.|avrebbe dovuto cambiare mezzo due volte;dalla WG andava a piedi|zweimal umsteigen;zu Fuß zum Institut
+I 1|Che cosa spiegava nella lettera?|Perché voleva lavorare proprio in quell’istituto.|motivazione della candidatura|warum ich gerade dort|Nella lettera spiegava …
+I 1|A che cosa servivano i sottotitoli francesi?|A far seguire la storia a tutte le coinquiline.|capire la storia|französischen Untertiteln|I sottotitoli servivano a …
+I 3|Spiega nel modo più completo possibile come Mira ha preparato la rassegna di film.|ha guardato diversi cortometraggi in tedesco;ha scelto un film adatto a ogni fascia d’età;ha scritto tre domande per ogni film|mehrere kurze Filme;drei Fragen|ha guidato le discussioni nelle classi;ha tradotto i film in francese
+
+@daniel|Daniel • Roma|A|più difficile: molte subordinate, ipotesi
+P Die erste Person, die mir in Rom bei der Suche nach einem Hörsaal half, war selbst erst am Tag zuvor aus Portugal angekommen. Wir hatten beide einen Stadtplan dabei, auf dem zwar die Universität eingezeichnet war, nicht aber die einzelnen Gebäude. Als wir endlich den richtigen Raum fanden, war die erste Veranstaltung für Austauschstudenten schon fast vorbei.
+P Mit der Suche nach einer Wohnung hatte ich dagegen mehr Glück gehabt. Noch bevor ich Köln verließ, hatte ich über eine Internetseite ein Zimmer in einer Wohngemeinschaft gefunden. Für die Vermittlung musste ich eine Gebühr bezahlen, dafür hätte mir die Firma im Streitfall geholfen, meine Kaution zurückzubekommen. Da der Vermieter mir das Geld am Ende sofort zurückgab, brauchte ich diese Hilfe zum Glück nicht.
+P Anders als ich erwartet hatte, war mein Zimmer in Rom etwas teurer als das in Köln. Eine Freundin zahlte deutlich weniger, wohnte allerdings so weit außerhalb, dass sie jeden Tag mehr als eine Stunde in der Bahn verbrachte. Ich brauchte mit dem Fahrrad nur eine Viertelstunde bis zur Universität.
+P Um anderen Studenten die ersten Tage zu erleichtern, haben wir im Laufe des Semesters einen kleinen Lageplan für unsere Fakultät entwickelt. Meine portugiesische Freundin zeichnete die Gebäude, während ich die Wege zwischen den Hörsälen ausprobierte und die genaue Dauer jeder Strecke aufschrieb. Anschließend ergänzte ich den Plan um die Öffnungszeiten der Bibliotheken. Ein Mitarbeiter der Universität prüfte die Angaben, bevor wir den Plan an die neuen Studenten verteilten.
+P Am Anfang hatte ich kaum den Mut, während einer Vorlesung auf Italienisch eine Frage zu stellen. In den letzten Wochen meldete ich mich dagegen regelmäßig, auch wenn ich manchmal noch nach einem Wort suchen musste. Am meisten habe ich vermutlich bei den gemeinsamen Mittagessen gelernt, bei denen niemand Zeit hatte, lange über die Grammatik nachzudenken. Den ersten Stadtplan mit den fehlenden Gebäuden habe ich übrigens immer noch.
+G Hörsaal = aula universitaria · Vermittlung = intermediazione · Gebühr = commissione · Kaution = deposito cauzionale · Vermieter = padrone di casa · Lageplan = piantina · Strecke = tragitto · Vorlesung = lezione universitaria · sich melden = intervenire
+V R|Un dipendente ha controllato le informazioni prima della distribuzione.|Bevor ordina le azioni.|prüfte die Angaben
+V F|La società è dovuta intervenire per recuperare la cauzione.|Hätte geholfen è un’ipotesi: l’aiuto è servito davvero?|brauchte ich diese Hilfe
+V R|La prima mappa indicava l’università ma non i singoli edifici.|Zwar e aber distinguono i due dettagli.|zwar die Universität
+V F|Daniel ha disegnato gli edifici.|Während separa le mansioni.|zeichnete die Gebäude
+V R|A Roma la camera costava più che a Colonia.|Teurer è un comparativo.|etwas teurer
+V F|Daniel ha trovato casa solo dopo il suo arrivo.|Bevor stabilisce l’ordine dei fatti.|Noch bevor ich Köln
+D 1|Brauchte Daniel eine Stunde bis zur Uni?|Nein, / er brauchte / mit dem Fahrrad / nur eine Viertelstunde.|No: solo un quarto d’ora|eine Viertelstunde
+D 2|Wie fühlte sich Daniel am Anfang, wenn er Fragen stellen wollte? Und in den letzten Wochen?|Am Anfang / hatte er / kaum den Mut. / In den letzten Wochen / meldete er sich / regelmäßig.|all’inizio: quasi nessun coraggio;alla fine: interveniva regolarmente|kaum den Mut;meldete ich mich
+I 1|Perché hanno creato la nuova piantina?|Per rendere più facili i primi giorni ai nuovi studenti.|aiutare i nuovi studenti all’inizio|die ersten Tage zu erleichtern|Hanno creato la piantina per …
+I 1|Per quale servizio ha pagato una commissione?|Per l’intermediazione nella ricerca della stanza.|intermediazione per l’alloggio|Für die Vermittlung|Ha pagato una commissione per …
+I 3|Spiega nel modo più completo possibile che cosa ha fatto Daniel per la nuova piantina.|ha provato i percorsi tra le aule;ha annotato la durata di ogni tragitto;ha aggiunto gli orari delle biblioteche|die Wege zwischen den Hörsälen;Öffnungszeiten der Bibliotheken|ha disegnato gli edifici;ha distribuito la piantina ai professori
+
+@nora|Nora • Örebro|A|più difficile: frasi lunghe, inizio non cronologico
+P Am Ende unseres ersten Tages im Wald fragte ich mich, ob ich wirklich für ein Semester an einer schwedischen Universität eingeschrieben war. Wir waren mit dem Fahrrad an einen See gefahren und hatten dort in kleinen Gruppen gelernt, wie man ein Kanu sicher ans andere Ufer bringt. Was für mich wie ein freier Nachmittag aussah, gehörte zu einem Kurs über das Lernen in der Natur.
+P Für mein Studium in Örebro hatte ich mich entschieden, weil ich später an einer Grundschule arbeiten möchte und wissen wollte, wie Kinder in anderen Ländern lernen. Besonders neugierig war ich deshalb auf das Praktikum an einer Schule, das zu einem zweiten Kurs gehörte. Bevor wir die Schule besuchen durften, sollten wir uns eine Frage überlegen, die wir durch Beobachtung beantworten konnten.
+P Mich interessierte, wie die Lehrerin dafür sorgte, dass auch stille Kinder ihre Meinung sagten. In der ersten Stunde stellte sie eine Frage und ließ jedes Kind zunächst allein eine Antwort auf einen kleinen Zettel schreiben. Dann tauschten sich die Kinder zu zweit aus. Erst danach fragte die Lehrerin, wer der ganzen Klasse von der Idee des Partners erzählen wollte.
+P Während dieser Stunde saß ich hinten im Raum und schrieb auf, wie viele verschiedene Kinder sich meldeten. Eine Woche später durfte ich selbst eine kurze Aufgabe vorbereiten und mit derselben Klasse ausprobieren. Ich brachte Fotos vom See mit und bat die Kinder, gemeinsam einen geeigneten Platz für ein Picknick zu finden. Dabei musste jede Gruppe ihre Entscheidung mit zwei Gründen erklären.
+P Für meine ersten Fahrten zur Schule hatte ich mir ein Fahrrad von einer Nachbarin geliehen. Als es im November morgens immer dunkler wurde, nahm ich lieber den Bus, obwohl ich damit länger unterwegs war.
+P Seit meiner Rückkehr nach Deutschland benutze ich die Fotos in einem ganz anderen Zusammenhang. Wenn mich jemand fragt, was ich in Schweden gelernt habe, zeige ich zuerst das Bild von unserem See und erzähle dann von den stillen Kindern.
+G Ufer = riva · eingeschrieben = iscritta · Grundschule = scuola primaria · Beobachtung = osservazione · sich austauschen = confrontarsi · sich melden = alzare la mano · geeignet = adatto
+V R|Il tirocinio faceva parte di un secondo corso.|Distingui il primo corso (natura) dal secondo.|zu einem zweiten Kurs
+V F|Nella discussione finale ogni bambino raccontava la propria idea.|Cerca di chi è l’idea raccontata alla classe.|von der Idee des Partners
+V R|A novembre prendeva l’autobus, anche se il viaggio era più lungo.|Obwohl introduce uno svantaggio accettato.|nahm ich lieber den Bus
+V R|Prima della visita bisognava preparare una domanda di osservazione.|Controlla la funzione di bevor.|Bevor wir die Schule
+V F|Il pomeriggio sul lago era tempo libero, senza legami con i corsi.|Wie introduce un’impressione da verificare.|wie ein freier Nachmittag
+V R|Ogni gruppo doveva giustificare la scelta con due ragioni.|Controlla il numero richiesto.|mit zwei Gründen
+D 1|Möchte Nora später an einer Grundschule arbeiten?|Ja, / sie möchte / später / an einer Grundschule / arbeiten.|Sì: vuole lavorare nella scuola primaria|an einer Grundschule arbeiten
+D 2|Was machte Nora in der ersten Stunde? Und eine Woche später?|In der ersten Stunde / saß sie / hinten / und schrieb auf, / wie viele Kinder / sich meldeten. / Eine Woche später / probierte sie / eine eigene Aufgabe / mit der Klasse / aus.|prima ora: osservava e annotava;una settimana dopo: ha provato un’attività sua|saß ich hinten;Eine Woche später
+I 1|Quali alunni interessavano in particolare a Nora?|I bambini silenziosi.|bambini silenziosi|stille Kinder|A Nora interessavano …
+I 1|A che cosa servivano le foto del lago durante l’attività?|A scegliere insieme un posto adatto per un picnic.|scelta del posto per il picnic|Fotos vom See|Le foto servivano a …
+I 3|Spiega nel modo più completo possibile i tre momenti della strategia dell’insegnante.|ogni bambino scriveva da solo una risposta su un foglietto;i bambini si confrontavano a coppie;chi voleva raccontava alla classe l’idea del compagno|allein eine Antwort;zu zweit aus;von der Idee des Partners|l’insegnante sceglieva chi doveva parlare;i bambini disegnavano la risposta
+
+@dublin|Scuola di lingue • Dublino|X|fonte autentica: lessico spontaneo, non tarata
+U https://www.lebk.de/beitrag/zweimonatiges-praktikum-in-dublin
+N Leggi dall’inizio fino alle gite in Irlanda del Nord. Scegli qui il blocco tematico che contiene la prova.
+B Soggiorno e pasti;Conversazioni in casa;Quartiere, tragitti e scuola;Lavoro e lingua;Studenti e gite
+G Gastmutter = madre ospitante · Einblick = sguardo dall’interno · Erkundung = esplorazione · Stadtteil = quartiere · Doppeldecker = autobus a due piani · Eingewöhnung = ambientamento · Ausflug = gita
+V F|Il tragitto quotidiano verso il lavoro avveniva in treno.|Distingui il mezzo per il centro da quello per il lavoro.|3
+V R|Il tirocinio è durato due mesi.|Guarda il titolo e l’inizio.|1
+V R|Alcune gite della scuola portavano fuori Dublino.|Cerca i nomi delle destinazioni.|5
+V F|A colazione veniva servita soltanto frutta.|Controlla che cosa si mangiava a colazione.|1
+V F|Gli autobus erano sempre puntuali.|Cerca che cosa succedeva sempre agli autobus.|3
+V R|La persona ospitante dava consigli per esplorare la città.|I consigli emergono dalle conversazioni.|2
+D 1|Lag die Sprachschule weit vom Meer entfernt?|Nein, / die Sprachschule / lag / direkt am Meer.|No: direttamente sul mare|3
+D 2|Wie kam Luca ins Zentrum? Wie lange dauerte die Fahrt?|Er fuhr / mit dem Zug / ins Zentrum. / Die Fahrt / dauerte / ungefähr zwanzig Minuten.|treno;circa venti minuti|3
+I 1|Presso chi ha abitato Luca?|Presso una signora anziana, in una famiglia ospitante.|signora anziana / famiglia ospitante|1|Luca ha abitato presso …
+I 1|Dopo quanto tempo parlare inglese è diventato naturale?|Dopo i primi giorni di ambientamento.|primi giorni|4|È diventato naturale dopo …
+I 3|Spiega nel modo più completo possibile che cosa faceva Luca alla reception.|accoglieva i nuovi studenti;organizzava le gite;curava i canali social|4|insegnava inglese agli studenti;preparava la colazione
+
+@oviedo|Concessionaria • Oviedo|X|fonte autentica: lessico tecnico, non tarata
+U https://www.lebk.de/fileadmin/user_upload/Erfahrungsbericht_Ece_%C3%9Cnal.pdf#page=1
+N Leggi la prima pagina fino al passaggio sulle riunioni. Scegli qui il blocco tematico che contiene la prova.
+B Date e alloggio;Obiettivi;Accoglienza e confronto tra aziende;Reparti, compiti e riunioni
+G Autohaus = concessionaria · Arbeitgeber = datore di lavoro · Verwandte = parenti · sich einleben = ambientarsi · Abteilung = reparto · Buchhaltung = contabilità · Zulassung = immatricolazione · Akte = fascicolo
+V F|Ha ricevuto un’accoglienza fredda.|Cerca come si è comportato il team.|3
+V F|Ha lavorato soltanto nel reparto vendite.|Il testo elenca più reparti.|4
+V R|Voleva acquisire esperienza utile alla carriera.|La motivazione riguarda il futuro professionale.|2
+V F|Non ha mai potuto partecipare alle riunioni.|Cerca il passaggio sulle riunioni.|4
+V F|Ece è rimasta nella stessa casa per entrambe le settimane.|Il racconto distingue due sistemazioni.|1
+V R|Le due aziende trattavano le stesse marche.|Confronta Germania e Spagna.|3
+D 1|Hat das Praktikum einen Monat gedauert?|Nein, / das Praktikum / hat / zwei Wochen / gedauert.|No: due settimane|1
+D 2|Bei wem wohnte Ece in der ersten Woche? Und in der zweiten?|In der ersten Woche / wohnte sie / bei der Familie / ihres Arbeitgebers. / In der zweiten Woche / wohnte sie / bei seinen Verwandten.|famiglia del datore di lavoro;parenti del datore di lavoro|1
+I 1|Che cosa le ha permesso di ambientarsi rapidamente?|La gentilezza e la disponibilità del team.|accoglienza del personale|3|Si è ambientata grazie a …
+I 1|Che cosa ha conosciuto grazie alle riunioni?|Nuovi marchi e sviluppi del settore automobilistico.|novità del settore|4|Grazie alle riunioni ha conosciuto …
+I 3|Spiega nel modo più completo possibile quali mansioni amministrative svolgeva Ece.|aiutava con le immatricolazioni;registrava i nuovi veicoli;apriva i fascicoli (accettabili anche i pagamenti legati ai documenti)|4|vendeva direttamente le auto ai clienti;riparava le auto in officina
+
+@jana|Jana • Bologna|S|costruita per essere equivalente alla prova (lunghezza, sintassi, ordine cronologico)
+P Ich habe mein Praktikum in Italien gemacht, weil ich die italienische Sprache schon immer sehr schön fand. Seit zwei Jahren lerne ich in der Schule Italienisch, aber ich wollte auch einmal im Alltag Italienisch sprechen. Außerdem interessiere ich mich sehr für Kunst und alte Städte, deshalb habe ich mich für Bologna entschieden.
+P Die Suche war nicht einfach, denn ich habe viele E-Mails geschrieben und lange auf eine Antwort gewartet. Erst nach vier Monaten hat mir ein kleines Museum im Stadtzentrum geantwortet. Das Museum zeigt alte Musikinstrumente und organisiert Führungen für Schulklassen. Meine Aufgabe war aber nicht die Arbeit mit den Schulklassen. Ich habe vor allem im Museumsladen gearbeitet. Dort habe ich Postkarten und Bücher verkauft und an der Kasse geholfen. Manchmal habe ich auch Texte für die Webseite vom Deutschen ins Italienische übersetzt.
+P Am Anfang war die Arbeit im Laden schwierig für mich. Die Kunden haben oft Fragen gestellt, und ich habe nicht alles verstanden. Meine Kollegin Giulia, die schon lange im Museum arbeitet, hat mir dann eine Liste mit wichtigen Wörtern gegeben. Mit der Zeit habe ich die Kunden auch besser verstanden, auch wenn sie schnell sprachen. Nach drei Wochen konnte ich die meisten Fragen allein beantworten. Mit Giulia habe ich aber weiter oft Deutsch gesprochen, denn sie wollte ihr Deutsch verbessern.
+P Gewohnt habe ich bei einer älteren Frau in der Nähe vom Bahnhof. Für das Zimmer musste ich jeden Monat 300 Euro bezahlen. Das Museum hat mir dafür einen kleinen Teil der Miete bezahlt. Mein Essen habe ich selbst gekocht. Ohne die Hilfe vom Museum hätte ich das Praktikum nicht machen können, denn Bologna ist ziemlich teuer.
+P Am schönsten waren die Abende auf der Piazza Maggiore. Unvergesslich war auch ein Konzert mit alten Instrumenten, das im Juli im Museum stattgefunden hat. Dort habe ich viele junge Leute kennengelernt. Im nächsten Sommer möchte ich wieder nach Bologna fahren. Dann möchte ich auch die Universität besuchen, denn vielleicht studiere ich später dort.
+G Alltag = vita quotidiana · Führung = visita guidata · Museumsladen = negozio del museo · Kasse = cassa · übersetzen = tradurre · Miete = affitto · Teil = parte · kennenlernen = conoscere
+V F|Jana accompagnava le classi nelle visite guidate.|Distingui le attività del museo dal compito di Jana.|nicht die Arbeit mit den Schulklassen
+V R|Jana studiava l’italiano già prima del tirocinio.|Seit indica da quanto tempo.|Seit zwei Jahren
+V F|La signora che la ospitava le preparava i pasti.|Chi cucinava?|selbst gekocht
+V F|Jana ha trovato il posto in poche settimane.|Confronta settimane e mesi. Cerca erst.|Erst nach vier Monaten
+V F|Con la collega Giulia parlava solo italiano.|Cerca la lingua che usavano insieme.|weiter oft Deutsch
+V R|Il museo ha contribuito alle spese per la stanza.|Dafür si riferisce al prezzo della stanza.|einen kleinen Teil der Miete
+D 1|Hat Jana schnell eine Antwort bekommen?|Nein, / sie hat / erst nach vier Monaten / eine Antwort / bekommen.|No: solo dopo quattro mesi|Erst nach vier Monaten
+D 2|Wie war die Arbeit im Laden am Anfang? Und nach drei Wochen?|Am Anfang / war die Arbeit / schwierig. / Nach drei Wochen / konnte sie / die meisten Fragen / allein beantworten.|all’inizio: difficile;dopo tre settimane: rispondeva da sola alla maggior parte delle domande|Am Anfang war die Arbeit;Nach drei Wochen
+I 1|Che cosa espone il museo?|Strumenti musicali antichi.|strumenti musicali antichi|alte Musikinstrumente|Il museo espone …
+I 1|Perché senza l’aiuto del museo non avrebbe potuto fare il tirocinio?|Perché Bologna è piuttosto cara. Il museo pagava una parte dell’affitto.|Bologna è cara (aiuto per l’affitto)|ziemlich teuer|Senza aiuto non poteva farlo perché …
+I 3|Spiega nel modo più completo possibile di che cosa si è occupata Jana durante il tirocinio.|lavorava soprattutto nel negozio del museo;vendeva cartoline e libri e aiutava alla cassa;traduceva testi per il sito dal tedesco all’italiano|im Museumsladen gearbeitet;Postkarten und Bücher;Texte für die Webseite|accompagnava le classi nelle visite guidate;organizzava concerti in piazza
+
+@tim|Tim • Salisburgo|C|più difficile: racconto non cronologico, ipotesi, passivo
+P Als mir meine Schwester im September einen Umschlag mit zwei Eintrittskarten gab, wusste ich sofort, woher sie die Karten hatte. Auf der Rückseite war ein kleiner Vogel zu sehen, den ich selbst ein paar Wochen zuvor gezeichnet hatte. Es war das Zeichen für die Kinderkonzerte eines Musikfestivals in Salzburg, bei dem ich während der Sommerferien gearbeitet hatte.
+P Eigentlich wollte ich in diesem Sommer mit Freunden durch Italien reisen. Weil ich aber im Herbst ein neues Klavier für mein Studium brauchte, entschied ich mich schließlich für einen Ferienjob. Die Anzeige hatte meine Schwester in der Zeitung entdeckt, als sie selbst nach einer günstigen Wohnung suchte.
+P Beim ersten Gespräch fragte man mich, ob ich schon einmal vor einem großen Publikum gespielt hätte. Ich erzählte von einem Konzert an meiner Schule und dachte, dass ich vielleicht die jüngeren Musiker am Klavier begleiten sollte. Auf der Bühne stand ich während des Festivals jedoch kein einziges Mal.
+P Meine Arbeit begann meistens zwei Stunden vor dem ersten Konzert am Informationsstand. Dort erklärte ich den Familien, welche Veranstaltungen für das Alter ihrer Kinder geeignet waren. Außerdem markierte ich auf einem Stadtplan die kürzesten Wege zu den verschiedenen Konzertsälen. Wenn eine Vorstellung ausverkauft war, suchte ich im Programm nach einer anderen Veranstaltung, für die es noch Karten gab. In ruhigen Stunden durfte ich außerdem ein Zeichen für die Kinderkonzerte entwerfen.
+P An den ersten beiden Tagen musste ich bei fast jeder Frage im Programm nachsehen. Gegen Ende kannte ich die Anfangszeiten schon auswendig, bei den Preisen brauchte ich allerdings immer noch Hilfe. Mein Kollege Ben verkaufte die Karten und hatte deshalb alle Preise im Kopf.
+P Da meine Schichten oft erst spät am Abend endeten, durfte ich in einem Gästezimmer der Veranstalter übernachten. Für die Übernachtung wurde mir ein kleiner Betrag vom Lohn abgezogen. Ohne dieses Angebot hätte ich jeden Abend den letzten Zug nach Hause nehmen müssen.
+P Die beiden Karten im Umschlag waren übrigens für meine Eltern bestimmt. Eine dritte Karte hatte ich schon selbst gekauft, denn diesmal wollte ich mit ihnen im Publikum sitzen und endlich ein ganzes Konzert hören.
+G Umschlag = busta · Rückseite = retro · Anzeige = annuncio · begleiten = accompagnare · ausverkauft = esaurito · entwerfen = progettare · auswendig = a memoria · Schicht = turno · abziehen = detrarre
+V F|Tim ha accompagnato i musicisti sul palco.|Il suo pensiero iniziale (dachte) si è realizzato?|kein einziges Mal
+V R|I due biglietti nella busta erano destinati ai genitori.|Bestimmt indica i destinatari.|für meine Eltern bestimmt
+V F|La sorella stava cercando un lavoro per sé quando ha visto l’annuncio.|Distingui che cosa cercava la sorella e che cosa ha trovato.|günstigen Wohnung
+V F|Tim poteva pernottare gratis.|Una somma veniva trattenuta dalla paga.|vom Lohn abgezogen
+V R|Il disegno sul retro dei biglietti era opera di Tim.|Selbst rimanda a chi racconta.|den ich selbst
+V R|Ben si occupava della vendita dei biglietti.|Controlla il soggetto di verkaufte.|Ben verkaufte
+D 1|Musste Tim jeden Abend mit dem letzten Zug nach Hause fahren?|Nein, / er durfte / in einem Gästezimmer / übernachten.|No: dormiva nella camera degli organizzatori|Gästezimmer der Veranstalter;Ohne dieses Angebot
+D 2|Wie oft musste Tim an den ersten Tagen im Programm nachsehen? Was kannte er am Ende auswendig?|An den ersten Tagen / musste er / bei fast jeder Frage / nachsehen. / Am Ende / kannte er / die Anfangszeiten / auswendig.|primi giorni: quasi a ogni domanda;alla fine: gli orari di inizio|bei fast jeder Frage;Anfangszeiten schon auswendig
+I 1|Per quale acquisto ha deciso di lavorare?|Per comprare un pianoforte nuovo per gli studi.|pianoforte|ein neues Klavier|Ha lavorato per comprare …
+I 1|Per che cosa aveva ancora bisogno di aiuto alla fine?|Per i prezzi dei biglietti.|prezzi|bei den Preisen|Aveva ancora bisogno di aiuto per …
+I 3|Spiega nel modo più completo possibile come Tim aiutava le famiglie al punto informazioni.|consigliava spettacoli adatti all’età dei bambini;segnava sulla mappa i percorsi più brevi verso le sale;cercava un’alternativa quando uno spettacolo era esaurito|für das Alter ihrer Kinder;die kürzesten Wege;ausverkauft war|vendeva i biglietti;suonava il pianoforte ai concerti
+`;
+
+function parse(raw){return raw.trim().split(/\n\s*\n/).map(b=>{const L=b.split('\n');const [id,title,mode,diff]=L[0].slice(1).split('|');
+ const R={id,title,mode,diff,paras:[],s:[''],gl:'',q:[],url:'',note:'',blocks:[]};
+ for(const l of L.slice(1)){const t=l.slice(0,1),x=l.slice(2);
+  if(t==='P'){R.paras.push(x.split(/(?<=[.!?])\s+(?=[„A-ZÄÖÜ])/).map(z=>R.s.push(z)-1))}
+  else if(t==='G')R.gl=x;else if(t==='U')R.url=x;else if(t==='N')R.note=x;else if(t==='B')R.blocks=x.split(';');
+  else if(t==='V'){const [v,st,cue,keys]=x.split('|');R.q.push({type:'vf',pts:2,v:v[0],t:st,cue,keys:keys.split(';')})}
+  else if(t==='D'){const [p,qq,ch,un,keys]=x.split('|');const chunks=ch.split(' / ');R.q.push({type:'de',pts:+p,t:qq,chunks,model:chunks.join(' ').replace(/ ([,.])/g,'$1'),units:un.split(';'),keys:keys.split(';')})}
+  else if(t==='I'){const f=x.split('|');if(f[0]==='3')R.q.push({type:'it',pts:3,t:f[1],units:f[2].split(';'),model:f[2].split(';').map((u,k)=>(k+1)+'. '+u).join('\n'),keys:f[3].split(';'),distr:f[4].split(';')});
+   else R.q.push({type:'it',pts:1,t:f[1],model:f[2],units:[f[3]],keys:f[4].split(';'),frame:f[5]})}}
+ R.ext=!!R.url;
+ R.q.forEach(q=>{q.ids=R.ext?q.keys.map(Number):[...new Set(q.keys.flatMap(k=>{const m=R.s.map((s,i)=>s.includes(k)?i:-1).filter(i=>i>0);if(m.length!==1)console.warn(R.id,'chiave',k,m.length);return m}))]});
+ return R})}
+const DATA=parse(RAW);
+
+/* Profili di aiuto per livello. hints = numero massimo di indizi; frame/pieces = supporti alla produzione; slots = tre righe numerate per la domanda da 3 punti */
+const MODES={
+ G:{name:'Guidato',hints:3,frame:true,pieces:true,slots:true,check:true,desc:'Tutti gli aiuti: indizi, avvio di frase, frase a pezzi, tre righe numerate.'},
+ M:{name:'Meno aiuti',hints:2,frame:true,pieces:false,slots:true,check:true,desc:'Due indizi e l’avvio di frase. Niente pezzi da ordinare.'},
+ A:{name:'Autonomo',hints:1,frame:false,pieces:false,slots:false,check:true,desc:'Un solo indizio di strategia. Scrivi da solo.'},
+ X:{name:'Fonte autentica',hints:0,frame:false,pieces:false,slots:false,check:true,desc:'Testo reale su internet. Nessun aiuto.'},
+ S:{name:'Simulazione',hints:0,frame:false,pieces:false,slots:false,check:false,desc:'Una prova da 20 punti senza suggerimenti.'},
+ C:{name:'Sfida',hints:0,frame:false,pieces:false,slots:false,check:false,desc:'Un testo più complesso, senza suggerimenti.'}};
+
+/* ===================== STATO ===================== */
+const KEY='lesenLab.public.1';
+let db={big:false,drill:{},reads:{}};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.reads)db=x}catch(e){}
+let cur=null,j=0,page='home';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db));setStatus('Salvato in questo browser.')}catch(e){setStatus('Salvataggio non disponibile: stampa prima di chiudere.')}}
+function setStatus(t){const s=$('status');if(s)s.textContent=t}
+const $=id=>document.getElementById(id);
+const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const B=(label,fn,cls='',id='',extra='')=>`<button ${id?'id="'+id+'"':''} class="${cls}" onclick="${fn}" ${extra}>${label}</button>`;
+function newAns(q){return {v:null,e:[],text:'',slots:['','',''],hints:0,frame:false,pieces:false,pick:false,built:[],order:null,check:[],self:[],used:{pieces:false,pick:false}}}
+function rec(id){const D=DATA.find(d=>d.id===id);if(!db.reads[id])db.reads[id]={attempt:1,a:D.q.map(newAns),pos:0,done:false};return db.reads[id]}
+function shuffle(a,seed){a=a.slice();let s=seed||7;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const k=Math.floor(s/233280*(i+1));[a[i],a[k]]=[a[k],a[i]]}return a}
+
+/* ===================== RENDER CON RIPRISTINO DEL FOCUS ===================== */
+function render(html,keepScroll){const glossaryOpen=!!document.querySelector('#read details[open]');const f=document.activeElement&&document.activeElement.id;const y=scrollY,art=$('read'),z=art?art.scrollTop:0;
+ $('nav').innerHTML=[['home','Metodo'],['build','Risposte'],['gym','Palestra'],['books','Letture']].map(([p,l])=>B(l,`go('${p}')`,page===p||(p==='books'&&page==='read')?'on':'','nav_'+p,page===p?'aria-current="page"':'')).join('');
+ $('m').innerHTML=html;
+ if(keepScroll && glossaryOpen && document.querySelector('#read details')) document.querySelector('#read details').open=true;
+ if(keepScroll){scrollTo(0,y);const a2=$('read');if(a2)a2.scrollTop=z}else scrollTo(0,0);
+ if(keepScroll&&f&&$(f))$(f).focus({preventScroll:true})}
+function go(p){page=p;({home,build:buildAnswer,gym,books})[p]()}
+function toggleBig(){db.big=!db.big;document.body.classList.toggle('big',db.big);$('fontBtn').setAttribute('aria-pressed',db.big);save()}
+
+/* ===================== METODO ===================== */
+const CLARA=['Ich habe mein Praktikum in einem Hotel in Sevilla gemacht.','Eine Freundin meiner Tante hat mir die Stelle schon nach zehn Tagen vermittelt.','Das ging wirklich schnell.','Das Hotel hat auch ein Restaurant, aber ich habe nur an der Rezeption gearbeitet.','Am Anfang habe ich die Gäste am Telefon kaum verstanden.','Nach einem Monat konnte ich fast alle Anrufe allein beantworten.','Gewohnt habe ich bei einer Kollegin, und für das Zimmer musste ich nichts bezahlen.'];
+const claraText=hl=>CLARA.map((s,i)=>'<sup>'+(i+1)+'</sup> '+(hl.includes(i+1)?'<mark>'+s+'</mark>':s)).join(' ');
+const STEPS=`<div class="step"><b class="n">1 · Capisco la domanda</b><br>Che cosa cerco: una persona, un luogo, un tempo, un motivo, una quantità? Quante richieste ci sono? Di solito ogni punto vale un’informazione.</div>
+<div class="step"><b class="n">2 · Cerco</b><br>Scelgo una o due parole importanti. Le cerco nel testo anche in forma diversa (finden → gefunden, Geld → bezahlen, kostenlos). Le parole della domanda spesso non sono quelle del testo: cerco lo stesso significato.</div>
+<div class="step"><b class="n">3 · Trovo e verifico</b><br>Indico la frase e leggo anche quella prima e quella dopo. Controllo chi fa l’azione, quando, e le parole trappola: <i>nicht, kein, nie, ohne, nur, statt, obwohl, erst, schon, hätte, wäre</i>. Il testo conferma, contraddice o non dice?</div>
+<div class="step"><b class="n">4 · Costruisco la risposta</b><br><b>In tedesco:</b> se la domanda chiede una conferma, inizio con Ja o Nein. Se inizia con Wo, Wann o Warum, rispondo con il dato richiesto. Cambio la persona quando serve (ich habe → sie/er hat). Una frase per ogni richiesta.<br><b>In italiano:</b> un’informazione per ogni punto, anche come elenco numerato.</div>
+<div class="step"><b class="n">5 · Controllo</b><br>Ho risposto a tutte le richieste? Il soggetto è giusto? Ho tenuto la negazione e il tempo? La prova che ho indicato dice davvero questo?</div>`;
+const AID=`<h3>Domande in tedesco</h3><p>Wer = chi · Wo = dove · Wann = quando · Wie lange = per quanto tempo · Warum = perché · Was = che cosa · Wie = come · Mit wem / Bei wem = con chi / presso chi · Wie oft = quante volte</p><p>Hat…? War…? Musste…? Konnte…? → rispondo con <b>Ja</b> o <b>Nein</b> + il dato.</p><h3>Dal racconto alla risposta</h3><p>ich habe → sie/er hat · ich bin → sie/er ist · ich war → sie/er war · ich konnte → sie/er konnte · ich musste → sie/er musste · ich freue mich → sie freut sich / er freut sich · mir → ihr/ihm · mein Zimmer → ihr/sein Zimmer</p><h3>Parole trappola</h3><p>nicht / kein / nie = non / nessuno / mai · ohne = senza · nur = soltanto · statt = invece di · obwohl = anche se · erst = solo (più tardi del previsto) · schon = già · hätte… / wäre… possono introdurre un’ipotesi: controlla il contesto</p>`;
+function home(){page='home';render(`<section class="mint hero">
+<div><div class="tag">Tedesco · Comprensione scritta</div>
+<h1>Prima trova, poi scrivi.</h1>
+<p>Leggi la domanda, cerca la frase che ti dà la risposta e raccontala in tedesco con le tue parole.</p>
+<div class="row">${B('Costruisci una risposta',"go('build')",'go')}${B('Esempi svolti ↓',"$('ex').scrollIntoView()")}</div></div>
+<div class="example">
+<div class="tag">La domanda</div><p lang="de"><mark>Wo</mark> hat Clara gearbeitet?</p>
+<div class="tag">Nel racconto di Clara</div><p lang="de"><strong>Ich habe</strong> nur <mark>an der Rezeption</mark> gearbeitet.</p>
+<div class="tag">La tua risposta</div><p lang="de"><strong>Sie hat</strong> nur <mark>an der Rezeption</mark> gearbeitet.</p>
+</div></section>
+<div class="grid"><section><h2>Le cinque azioni</h2>${STEPS}<details><summary><b>Promemoria linguistico</b></summary>${AID}</details><details><summary><b>Dalla prima alla terza persona</b></summary>${PERSONS}</details><hr><div class="row">${B('Allenati in Palestra',"go('gym')",'go')}${B('Stampa la guida','printGuide()')}</div></section>
+<section id="ex"><div class="tag">Esempi svolti · testo breve</div><h2>Clara in Spagna</h2><blockquote lang="de">${claraText([])}</blockquote>
+<h3>Esempio 1 · Vero o falso</h3><p><b>«Clara lavorava nel ristorante dell’hotel.»</b></p><p><b>Penso ad alta voce.</b> Parola chiave: ristorante → <i>Restaurant</i>. La trovo nella frase 4. Leggo tutta la frase: c’è <i>aber</i> e poi <i>nur</i>. L’hotel ha un ristorante, <u>ma</u> Clara lavorava <u>solo</u> alla reception.</p><blockquote lang="de"><mark>${CLARA[3]}</mark></blockquote><p><b>Falso.</b> Sottolineo la frase 4. Attenzione: la parola giusta (Restaurant) era nella frase, ma il senso era opposto. Le parole trappola decidono.</p>
+<h3>Esempio 2 · Risposta in tedesco (2 punti)</h3><p lang="de"><b>Wie gut verstand Clara die Gäste am Anfang? Und nach einem Monat?</b></p><p>Due punti interrogativi → <b>due richieste</b> → due frasi. Trovo <i>Am Anfang</i> (frase 5) e <i>Nach einem Monat</i> (frase 6).</p><p>Copio e cambio solo la persona:</p><p lang="de"><del>ich habe</del> → <b>sie hat</b> · <del>ich konnte</del> → <b>sie konnte</b></p><blockquote lang="de">Am Anfang hat sie die Gäste kaum verstanden. Nach einem Monat konnte sie fast alle Anrufe allein beantworten.</blockquote><p class="quiet">Anche più corta va bene, se il senso è giusto: «Am Anfang kaum. Nach einem Monat fast alle Anrufe allein.»</p>
+<h3>Esempio 3 · Risposta in italiano (2 punti)</h3><p><b>Che cosa sappiamo dell’alloggio di Clara?</b></p><p>Due punti → <b>due informazioni</b>. Frase 7: <i>bei einer Kollegin</i> e <i>nichts bezahlen</i>.</p><blockquote>1. Abitava da una collega.<br>2. Non pagava la stanza.</blockquote>
+<h3>Confronta: quale risposta prende tutti i punti?</h3><p lang="de"><b>Hat Clara lange auf die Stelle gewartet?</b> (1 punto)</p><p>A · <span lang="de">Ja, zehn Tage.</span> → <b>no</b>: dieci giorni non sono tanti; il testo dice <i>wirklich schnell</i>.<br>B · <span lang="de">Nein, ich musste nur zehn Tage warten.</span> → <b>quasi</b>: il senso c’è, ma il soggetto è ancora <i>ich</i>.<br>C · <span lang="de">Nein, nach zehn Tagen hatte sie die Stelle. Das ging schnell.</span> → <b>sì</b>: negazione + dato del testo.</p>
+<hr><p><b>Prova tu.</b> <span lang="de">«Gewohnt habe ich bei einer Kollegin.»</span> <b lang="de">Bei wem hat Clara gewohnt?</b> Quale pezzo dà la risposta?</p><div class="row">${B('Gewohnt habe ich','trial(false)','','tr1')}${B('bei einer Kollegin','trial(true)','','tr2')}</div><div id="trial" role="status" aria-live="polite"></div></section></div>`)}
+function trial(ok){$('trial').innerHTML=ok?'<div class="ok">Esatto. <i>Bei wem</i> chiede presso chi. Risposta: <b lang="de">Sie hat bei einer Kollegin gewohnt.</b></div>':'<div class="ko">Questo è il verbo. <i>Bei wem</i> chiede una persona: cerca la parte che comincia con <i>bei</i>.</div>'}
+function printGuide(){printIt('<h1>Lesen · La mia guida</h1><section>'+STEPS+'</section><section>'+AID+'</section>')}
+function printIt(h){$('paper').innerHTML=h;window.print()}
+
+/* Dalla domanda alla risposta: un solo passaggio alla volta. */
+const lessons = [
+  {
+    key:'Wo', need:'Un luogo', question:'Wo hat Mia gearbeitet?',
+    text:'Ich habe im Juli in einer Bäckerei gearbeitet.',
+    clues:['im Juli','in einer Bäckerei','gearbeitet'], answer:1,
+    why:'Im Juli indica quando. Il luogo è la panetteria.',
+    forms:['Mia habe','Mia hat','Mia ist'], correct:1,
+    rule:'Ich habe diventa Mia hat. Il participio gearbeitet va in fondo.',
+    start:'Mia hat …', model:'Mia hat in einer Bäckerei gearbeitet.',
+    other:'In einer Bäckerei hat Mia gearbeitet.', check:'Hai indicato la panetteria e messo gearbeitet alla fine?'
+  },
+  {
+    key:'Wann', need:'Un momento', question:'Wann ist Felix in Berlin angekommen?',
+    text:'Am Montag bin ich mit dem Zug in Berlin angekommen.',
+    clues:['mit dem Zug','in Berlin','Am Montag'], answer:2,
+    why:'Il treno è il mezzo, Berlino è il luogo. Serve il giorno di arrivo.',
+    forms:['Am Montag ist er','Am Montag er ist','Am Montag bin ich'], correct:0,
+    rule:'Se inizi con Am Montag, il verbo coniugato viene subito dopo. Bin diventa ist.',
+    start:'Am Montag ist er …', model:'Am Montag ist er in Berlin angekommen.',
+    other:'Er ist am Montag in Berlin angekommen.', check:'Hai indicato il lunedì e usato ist con angekommen?'
+  },
+  {
+    key:'Wie lange', need:'Una durata', question:'Wie lange ist Nele in Wien geblieben?',
+    text:'Im Mai bin ich drei Wochen in Wien geblieben.',
+    clues:['drei Wochen','Im Mai','in Wien'], answer:0,
+    why:'Im Mai risponde a Wann. Drei Wochen dice quanto è durato il soggiorno.',
+    forms:['Sie bin','Sie hat','Sie ist'], correct:2,
+    rule:'Per geblieben conserva il verbo sein. Con sie al singolare usa ist.',
+    start:'Sie ist …', model:'Sie ist drei Wochen in Wien geblieben.',
+    other:'Drei Wochen ist sie in Wien geblieben.',check:'Hai scritto la durata di tre settimane?'
+  },
+  {
+    key:'Was', need:'Una cosa o un’azione', question:'Was hat Leon für die Webseite gemacht?',
+    text:'Für die Webseite habe ich meine Kollegen fotografiert.',
+    clues:['Für die Webseite','meine Kollegen fotografiert','habe ich'],answer:1,
+    why:'La domanda chiede che cosa ha fatto Leon. Cerca l’azione e chi è stato fotografato.',
+    forms:['Er hat seine Kollegen','Er hat meine Kollegen','Ich habe meine Kollegen'],correct:0,
+    rule:'Parli dei colleghi di Leon. Meine Kollegen diventa seine Kollegen.',
+    start:'Er hat seine Kollegen …',model:'Er hat seine Kollegen fotografiert.',
+    other:'Für die Webseite hat er seine Kollegen fotografiert.',check:'Si capisce che ha fotografato i propri colleghi?'
+  },
+  {
+    key:'Bei wem',need:'Una persona',question:'Bei wem hat Zoe gewohnt?',
+    text:'Im August habe ich bei meiner Tante in Bonn gewohnt.',
+    clues:['in Bonn','Im August','bei meiner Tante'],answer:2,
+    why:'Bonn è una città. La domanda chiede presso quale persona ha abitato Zoe.',
+    forms:['Sie hat bei seiner Tante','Sie hat bei ihrer Tante','Sie hat bei meiner Tante'],correct:1,
+    rule:'Bei regge il dativo. Parlando della zia di Zoe, bei meiner Tante diventa bei ihrer Tante.',
+    start:'Sie hat bei ihrer Tante …',model:'Sie hat bei ihrer Tante gewohnt.',
+    other:'Bei ihrer Tante hat sie gewohnt.',check:'Hai mantenuto bei e indicato la zia di Zoe?'
+  },
+  {
+    key:'Warum',need:'Un motivo',question:'Warum hat Finn den Bus genommen?',
+    text:'Ich habe den Bus genommen, weil mein Fahrrad kaputt war.',
+    clues:['den Bus','weil mein Fahrrad kaputt war','Ich habe'],answer:1,
+    why:'Weil introduce il motivo per cui Finn ha preso l’autobus.',
+    forms:['weil sein Fahrrad kaputt war','weil sein Fahrrad war kaputt','weil mein Fahrrad kaputt war'],correct:0,
+    rule:'Mein diventa sein perché la bici è di Finn. Dopo weil, qui il verbo war va alla fine.',
+    start:'Finn hat den Bus genommen, weil …',model:'Finn hat den Bus genommen, weil sein Fahrrad kaputt war.',
+    other:'Sein Fahrrad war kaputt.',check:'Hai spiegato che la bici era rotta? Se hai usato weil, controlla la posizione di war.'
+  },
+  {
+    key:'Hat …?',need:'Sì o no, con un dato',question:'Hat Lina für das Zimmer bezahlt?',
+    text:'Für das Zimmer habe ich nichts bezahlt. Nur das Essen hat Geld gekostet.',
+    clues:['nichts bezahlt','Geld gekostet','das Essen'],answer:0,
+    why:'La domanda riguarda la stanza. Lina pagava solo il cibo.',
+    forms:['Ja, sie hat','Nein, ich habe','Nein, sie hat'],correct:2,
+    rule:'Nichts indica che la spesa per la stanza è zero. Rispondi con Nein e parla di Lina in terza persona.',
+    start:'Nein, sie hat …',model:'Nein, sie hat für das Zimmer nichts bezahlt.',
+    other:'Nein, für das Zimmer hat sie nichts bezahlt.',check:'Hai mantenuto la negazione e distinto la stanza dal cibo?'
+  },
+  {
+    key:'Wie …? Und später?',need:'Due momenti da confrontare',question:'Wie kam Tom zuerst zur Arbeit? Und später?',
+    text:'Zuerst bin ich zu Fuß zur Arbeit gegangen. Später hat mir eine Kollegin ein Fahrrad geliehen und ich bin mit dem Rad gefahren.',
+    clues:['eine Kollegin','zu Fuß','zu Fuß + mit dem Rad'],answer:2,
+    why:'Zuerst e später richiedono due informazioni. Prima Tom andava a piedi, poi in bici.',
+    forms:['Zuerst bin ich … Später bin ich …','Zuerst ist er … Später ist er …','Zuerst er ist … Später er ist …'],correct:1,
+    rule:'Con Zuerst o Später al primo posto, continua con ist er. Se parli del prestito, mir diventa ihm.',
+    start:'Zuerst ist er … Später ist er …',model:'Zuerst ist er zu Fuß zur Arbeit gegangen. Später ist er mit dem Rad gefahren.',
+    other:'Er ging zuerst zu Fuß. Später fuhr er mit dem Fahrrad.',check:'Hai indicato entrambi i mezzi nel giusto ordine?'
+  }
+];
+let lessonIndex = 0;
+const lessonNotes = {};
+function selectLesson(index) {
+  lessonIndex = index;
+  buildAnswer();
+}
+function lessonChoice(phase, choice) {
+  const item = lessons[lessonIndex];
+  const note = lessonNotes[lessonIndex];
+  const right = phase === 0 ? item.need : phase === 1 ? item.answer : item.correct;
+  if (choice !== right) {
+    const feedback = $('lessonFeedback');
+    feedback.className = 'note';
+    feedback.textContent = phase === 0 ? 'Rileggi l’inizio della domanda. ' + item.key + ' ti aiuta a capire che cosa cercare.' :
+      phase === 1 ? item.why : item.rule;
+    return;
+  }
+  note.phase++;
+  buildAnswer(true);
+  $('currentStep').focus();
+}
+function compareLesson() {
+  const note = lessonNotes[lessonIndex];
+  if (!note.draft.trim()) {
+    $('lessonFeedback').textContent = 'Scrivi prima la tua risposta, anche breve.';
+    $('draft').focus();
+    return;
+  }
+  note.show = true;
+  showModel();
+}
+function showModel() {
+  const item = lessons[lessonIndex];
+  $('lessonFeedback').innerHTML = `<div class="ok"><b>Una risposta possibile</b>
+    <p lang="de">${esc(item.model)}</p><p>${esc(item.check)}</p>
+    <details><summary>Un altro modo per rispondere</summary><p lang="de">${esc(item.other)}</p></details></div>
+    ${lessonIndex < lessons.length - 1 ? B('Prossima domanda →','selectLesson(lessonIndex+1)','go') : B('Prova una lettura',"go('books')",'go')}`;
+}
+function buildAnswer(keep=false) {
+  page='build';
+  const item = lessons[lessonIndex];
+  const note = lessonNotes[lessonIndex] ||= {phase:0, draft:'', show:false};
+  const phase = note.phase;
+  const prompts = ['Che cosa devi cercare?', 'Quale parte del testo ti serve?', 'Quale forma usi per raccontarlo?', 'Scrivi la risposta completa'];
+  const needs = [item.need, lessons[(lessonIndex+1)%lessons.length].need, lessons[(lessonIndex+4)%lessons.length].need];
+  const options = [shuffle(needs, lessonIndex+4),item.clues,item.forms][phase];
+  const controls = phase < 3 ?
+    options.map((label,k) => B(esc(label), 'lessonChoice('+phase+','+(phase===0 ? "'"+label+"'" : k)+')','','choice'+k)).join('') :
+    `<label for="draft">Parti da <b lang="de">${esc(item.start)}</b></label>
+    <textarea id="draft" lang="de" oninput="lessonNotes[lessonIndex].draft=this.value">${esc(note.draft)}</textarea>
+    ${B('Confronta con il modello','compareLesson()','go')}`;
+  render(`<h1>Dalla domanda alla risposta</h1>
+    <div class="row questions" aria-label="Tipo di domanda">${lessons.map((entry,i)=>B(esc(entry.key),'selectLesson('+i+')',i===lessonIndex?'on':'','lesson'+i,'aria-pressed="'+(i===lessonIndex)+'"')).join('')}</div>
+    <div class="grid">
+      <section class="mint"><div class="tag">Domanda ${lessonIndex+1} di ${lessons.length}</div>
+        <h2 lang="de">${esc(item.question)}</h2><blockquote lang="de">${esc(item.text)}</blockquote>
+        ${phase>0?'<p><b>Cerco</b> · '+esc(item.need)+'</p>':''}
+        ${phase>1?'<p><b>Ho trovato</b> · <span lang="de">'+esc(item.clues[item.answer])+'</span></p>':''}
+        ${phase>2?'<p>'+esc(item.rule)+'</p>':''}
+      </section>
+      <section><div class="tag">Passaggio ${phase+1} di 4</div><h2 tabindex="-1" id="currentStep">${prompts[phase]}</h2>
+      <div class="choices" lang="${phase===1||phase===2?'de':'it'}">${controls}</div>
+      <div id="lessonFeedback" role="status"></div>
+      ${phase?'<hr>'+B('Riprova dall’inizio','delete lessonNotes[lessonIndex];buildAnswer(true)'):''}</section>
+    </div><section><details><summary><b>Come cambio persona, verbo e possessivo?</b></summary>${PERSONS}</details></section>`,keep);
+  if(note.show) showModel();
+}
+const PERSONS = `<p>Nel racconto chi scrive dice <i>ich</i>. Nella risposta usa il nome della persona, oppure <i>sie</i> o <i>er</i>.</p>
+<table class="person"><thead><tr><th>Nel testo</th><th>Parlo di Mia</th><th>Parlo di Tom</th></tr></thead>
+<tbody lang="de">${[
+ ['ich habe','sie hat','er hat'],['ich bin','sie ist','er ist'],['ich war','sie war','er war'],
+ ['ich musste','sie musste','er musste'],['ich konnte','sie konnte','er konnte'],
+ ['ich entscheide mich','sie entscheidet sich','er entscheidet sich'],
+ ['man hilft mir','man hilft ihr','man hilft ihm'],['mein Zimmer','ihr Zimmer','sein Zimmer'],
+ ['meine Tante','ihre Tante','seine Tante'],['bei meiner Tante','bei ihrer Tante','bei seiner Tante']
+].map(row=>'<tr>'+row.map(value=>'<td>'+value+'</td>').join('')+'</tr>').join('')}</tbody></table>
+<p>Controlla chi compie l’azione. In <i lang="de">Ein Kollege hilft mir</i> il soggetto resta <i>ein Kollege</i>. Cambia la persona che riceve l’aiuto.</p>`;
+
+/* ===================== PALESTRA ===================== */
+// tipi: mc (scelta), chunk (costruisci), free (scrivi e confronta)
+const DRILLS=[
+{sec:'A · Che cosa chiede la domanda?',items:[
+ {k:'a1',t:'mc',s:'Warum hat sie Irland gewählt?',q:'Che cosa cerchi?',o:['Un luogo','Un motivo','Una durata'],c:1,f:'Warum chiede il motivo. Nel testo cerca weil, da, deshalb.'},
+ {k:'a2',t:'mc',s:'Wie lange ist er in Graz geblieben?',q:'Quale dato serve?',o:['in Graz','im Mai','sechs Wochen'],c:2,f:'Wie lange misura la durata. Im Mai risponde a Wann.'},
+ {k:'a3',t:'mc',s:'Wann hat sie die Zusage bekommen?',q:'Quale dato serve?',o:['im Oktober','in Lyon','weil sie gewartet hat'],c:0,f:'Wann chiede un momento.'},
+ {k:'a4',t:'mc',s:'Bei wem hat er gewohnt?',q:'Quale dato serve?',o:['mit dem Bus','bei einem Studenten','sehr gern'],c:1,f:'Bei wem chiede una persona presso cui si abita.'},
+ {k:'a5',t:'mc',s:'«Di chi si occupa l’organizzazione?» e «Di che cosa si è occupata Anna?»',q:'Chiedono la stessa cosa?',o:['Sì, sono uguali','No: la prima riguarda l’ente, la seconda la persona'],c:1,f:'Guarda il soggetto: l’organizzazione o la persona. Spesso le due risposte sono diverse.'},
+ {k:'a6',t:'mc',s:'Wie war es am Anfang? Und später?',q:'Quante informazioni servono?',o:['Una','Due','Tre'],c:1,f:'Due punti interrogativi, due richieste, due frasi.'}]},
+{sec:'B · Parole che cambiano il senso',items:[
+ {k:'b1',t:'mc',s:'Ich habe ohne Vertrag gearbeitet.',q:'Aveva un contratto?',o:['Sì','No'],c:1,f:'Ohne = senza.'},
+ {k:'b2',t:'mc',s:'Ich arbeitete ausschließlich an der Rezeption.',q:'Lavorava anche in cucina?',o:['Sì','No'],c:1,f:'Ausschließlich = esclusivamente.'},
+ {k:'b3',t:'mc',s:'Nur wenn man ein neues Teil braucht, muss man bezahlen.',q:'Gli attrezzi si pagano?',o:['Sì','No, si paga solo per i pezzi nuovi'],c:1,f:'Nur wenn introduce l’unico caso in cui si paga.'},
+ {k:'b4',t:'mc',s:'Ohne die Hilfe hätte ich zu Hause bleiben müssen.',q:'Che cosa è successo davvero?',o:['È rimasto a casa','Ha avuto aiuto ed è partito'],c:1,f:'Hätte … müssen descrive un’ipotesi che non si è realizzata.'},
+ {k:'b5',t:'mc',s:'Statt Henri zu rufen, fragte ich die Kundin.',q:'Ha chiamato Henri?',o:['Sì','No'],c:1,f:'Statt = invece di. L’azione dopo statt non avviene.'},
+ {k:'b6',t:'mc',s:'Obwohl der Bus langsamer war, nahm ich den Bus.',q:'Ha scelto il bus perché era veloce?',o:['Sì','No'],c:1,f:'Obwohl = anche se. Introduce uno svantaggio.'},
+ {k:'b7',t:'mc',s:'Ich hatte schon in der Schule angefangen, Englisch zu lernen.',q:'Ha cominciato l’inglese durante il tirocinio?',o:['Sì','No, prima'],c:1,f:'Schon e il trapassato (hatte angefangen) indicano un’azione precedente.'},
+ {k:'b8',t:'mc',s:'Erst nach drei Wochen kam die Antwort.',q:'La risposta è arrivata presto?',o:['Sì','No'],c:1,f:'Erst = solo, più tardi del previsto.'}]},
+{sec:'C · Confermato, contraddetto o non detto?',items:[
+ {k:'c1',t:'mc',s:'Für mein Zimmer musste ich nichts bezahlen.',q:'«La stanza era gratuita.»',o:['Confermato','Contraddetto','Non detto'],c:0,f:'Nichts bezahlen = gratuito.'},
+ {k:'c2',t:'mc',s:'Die Organisation kümmert sich um ältere Menschen.',q:'«La ragazza assisteva personalmente gli anziani.»',o:['Confermato','Contraddetto','Non detto'],c:2,f:'La frase parla dell’ente, non della ragazza. Cerca nel resto del testo che cosa faceva lei.'},
+ {k:'c3',t:'mc',s:'Mein Zimmer war klein, aber hell.',q:'«La stanza era grande.»',o:['Confermato','Contraddetto','Non detto'],c:1,f:'Klein = piccola: il testo dice il contrario.'},
+ {k:'c4',t:'mc',s:'Ich habe viele Fotos gemacht.',q:'«Ha fatto le foto con il telefono.»',o:['Confermato','Contraddetto','Non detto'],c:2,f:'Il testo non dice con che cosa. Se hai un testo più lungo, cerca altre frasi che ne parlino.'},
+ {k:'c5',t:'mc',s:'Der Kurs dauerte zwei Wochen.',q:'«Il corso è durato un mese.»',o:['Confermato','Contraddetto','Non detto'],c:1,f:'Due settimane non sono un mese.'}]},
+{sec:'D · Dalla frase alla risposta',items:[
+ {k:'d1',t:'mc',s:'Ich habe mich für Rom entschieden.',q:'Completa: Daniel …',o:['hat sich für Rom entschieden.','habe mich für Rom entschieden.','hat ihn für Rom entschieden.'],c:0,f:'Ich → Daniel, habe → hat, mich → sich.'},
+ {k:'d2',t:'mc',s:'Mein Zimmer war klein. (parla Anna)',q:'Come lo racconti tu?',o:['Sein Zimmer war klein.','Ihr Zimmer war klein.'],c:1,f:'Anna è una donna: mein → ihr.'},
+ {k:'d3',t:'chunk',s:'Gewohnt habe ich bei einer Gastfamilie.',q:'Wo hat Anna gewohnt?',ch:['Sie hat','bei einer Gastfamilie','gewohnt.'],x:['Ich habe'],f:'Soggetto + verbo, poi il luogo, il participio alla fine.'},
+ {k:'d4',t:'chunk',s:'Ich habe kein Geld bekommen.',q:'Hat Lea Geld bekommen?',ch:['Nein,','sie hat','kein Geld','bekommen.'],x:['Ja,','ich habe'],f:'Nein perché nel testo c’è kein.'},
+ {k:'d5',t:'chunk',s:'Ich konnte die Kollegen gut verstehen.',q:'Konnte Paul die Kollegen verstehen?',ch:['Ja,','er konnte','die Kollegen','gut verstehen.'],x:['Nein,','ich konnte'],f:'Ja + la frase con er.'},
+ {k:'d6',t:'chunk',s:'Zuerst verstand ich wenig. Später verstand ich fast alles.',q:'Wie war es am Anfang? Und später?',ch:['Zuerst','verstand sie','wenig.','Später','verstand sie','fast alles.'],x:['verstand ich'],f:'Due richieste, due frasi.'},
+ {k:'d7',t:'free',s:'Ich war für die Webseite verantwortlich.',q:'Wofür war Anna verantwortlich?',m:'Sie war für die Webseite verantwortlich.',f:'Copia la frase e cambia solo ich war → sie war.'}]},
+{sec:'E · La risposta è completa?',items:[
+ {k:'e1',t:'mc',s:'Konnte Lukas am Anfang gut telefonieren? Und am Ende? (2 punti)',q:'Quale risposta prende 2 punti?',o:['Nein.','Am Anfang war es schwer. Am Ende konnte er die meisten Anrufe allein beantworten.','Ich konnte die meisten Anrufe beantworten.'],c:1,f:'La prima risponde solo a metà. La terza usa ich e non parla dell’inizio.'},
+ {k:'e2',t:'mc',s:'Spiega che cosa faceva Sofie con le immagini. (3 punti)',q:'Quale risposta prende 3 punti?',o:['Lavorava in biblioteca.','1. Il martedì cercava le immagini. 2. Il mercoledì le distribuiva. 3. Dopo la lettura le faceva riordinare.','Leggeva le storie ai bambini.'],c:1,f:'Tre punti, tre informazioni. La prima è troppo generica, la terza è sbagliata: leggeva un attore.'},
+ {k:'e3',t:'mc',s:'Di chi si occupa l’organizzazione di Anna? (1 punto)',q:'Quale risposta è giusta?',o:['Anna fa comunicazione.','Degli animali abbandonati.','Della musica irlandese.'],c:1,f:'La domanda riguarda l’ente, non Anna.'}]}];
+const ALLDR=DRILLS.flatMap(s=>s.items.map(i=>({...i,sec:s.sec})));
+let di=0,dstate={};
+function gym(){page='gym';const d=ALLDR[di],st=db.drill[d.k]||{};const wrong=ALLDR.filter(x=>db.drill[x.k]&&db.drill[x.k].miss&&!db.drill[x.k].fixed).length;
+ let body='';
+ if(d.t==='mc')body=d.o.map((x,k)=>'<p>'+B(esc(x),'judge('+k+')','','opt'+k)+'</p>').join('');
+ else if(d.t==='chunk'){const ds=dstate[d.k]||(dstate[d.k]={built:[],pool:shuffle(d.ch.concat(d.x||[]),d.k.charCodeAt(1)*13)});
+  body='<p class="quiet">Tocca i pezzi nell’ordine giusto. Attenzione: alcuni pezzi non servono.</p><div class="built" aria-live="polite" lang="de">'+(ds.built.map(esc).join(' ')||'…')+'</div><div class="chunks" lang="de">'+ds.pool.map((c,k)=>B(esc(c),'dAdd('+k+')','','dc'+k,ds.used&&ds.used.includes(k)?'disabled':'')).join('')+'</div><div class="row">'+B('Annulla ultimo','dUndo()')+B('Controlla','dCheck()','go','dchk')+'</div>'}
+ else body='<textarea id="dfree" lang="de" oninput="saveDraft(this.value)" aria-label="La tua risposta">'+esc(st.text||'')+'</textarea><div class="row">'+B('Confronta con il modello','dFree()','go','dfb')+'</div>';
+ render(`<section><div class="tag">${esc(d.sec)} · ${di+1} di ${ALLDR.length}</div><progress max="${ALLDR.length}" value="${di+1}" style="width:100%"></progress>
+ <h2 lang="de">${esc(d.s)}</h2><p><b>${esc(d.q)}</b></p>${body}<div id="fb" role="status" aria-live="polite"></div>
+ <hr><div class="row">${di?B('‹ Indietro','di--;gym()'):''}${di<ALLDR.length-1?B('Avanti ›','di++;gym()','','dnext'):B('Vai alle letture','go(\'books\')','go')}${B('Ricomincia','di=0;dstate={};gym()')}${wrong?B('Ripassa gli errori ('+wrong+')','review()'):''}</div>
+ <p class="quiet">Sezioni: ${DRILLS.map((s,k)=>B(esc(s.sec),'di='+ALLDR.findIndex(x=>x.sec===s.sec)+';gym()')).join(' ')}</p></section>`)}
+function mark(ok){const d=ALLDR[di];const st=db.drill[d.k]||(db.drill[d.k]={});st.tries=(st.tries||0)+1;if(!ok){st.miss=true;st.fixed=false;}if(ok&&st.miss)st.fixed=true;if(ok)st.done=true;save()}
+function judge(k){const d=ALLDR[di],ok=k===d.c;mark(ok);$('fb').innerHTML='<div class="'+(ok?'ok':'ko')+'">'+(ok?'Esatto. ':'Non ancora. ')+esc(d.f)+'</div>'}
+function dAdd(k){const d=ALLDR[di],ds=dstate[d.k];ds.used=ds.used||[];if(ds.used.includes(k))return;ds.used.push(k);ds.built.push(ds.pool[k]);gym()}
+function dUndo(){const d=ALLDR[di],ds=dstate[d.k];if(!ds.used||!ds.used.length)return;ds.used.pop();ds.built.pop();gym()}
+function dCheck(){
+  const d=ALLDR[di];
+  const result=checkOrder(d.k,d.ch,dstate[d.k].built);
+  mark(result.ok);
+  $('fb').innerHTML='<div class="'+(result.ok?'ok':'note')+'">'+esc(result.text+' '+d.f)+'</div>';
+}
+function saveDraft(value){
+  const key=ALLDR[di].k;
+  const entry=db.drill[key] ||= {};
+  entry.text=value;
+  save();
+}
+function dFree(){const d=ALLDR[di];const t=$('dfree').value;(db.drill[d.k]=db.drill[d.k]||{}).text=t;save();$('fb').innerHTML='<div class="note">Modello: <b lang="de">'+esc(d.m)+'</b><br>Controlla tu: hai scritto <i>sie</i> invece di <i>ich</i>? Il verbo è <i>war</i>? '+esc(d.f)+'</div>'}
+function review(){const n=ALLDR.findIndex(x=>db.drill[x.k]&&db.drill[x.k].miss&&!db.drill[x.k].fixed);if(n>=0){di=n;dstate={};gym()}}
+
+/* ===================== LETTURE ===================== */
+const ORDER=['G','M','A','X','S','C'];
+function books(){page='books';render(`<h1>Scegli una lettura</h1><p>Ogni lettura vale <b>20 punti</b>, con 6 vero/falso con prova (12), 2 domande in tedesco (3), 3 in italiano (5). Gli aiuti diminuiscono da un gruppo all’altro.</p>
+${ORDER.map(mo=>{const list=DATA.filter(d=>d.mode===mo);return `<section><h2>${MODES[mo].name}</h2><p class="quiet">${MODES[mo].desc}</p><div class="books">${list.map(d=>{const r=db.reads[d.id];const st=r?(r.done?'Completata · tentativo '+r.attempt:answered(r,d)+'/11 risposte'):'Da iniziare';return B(`<span class="tag">${String(DATA.indexOf(d)+1).padStart(2,'0')} · ${MODES[d.mode].name}</span><b>${esc(d.title)}</b><small>${d.ext?'Testo online':'Testo nel laboratorio'} · ${esc(st)}</small>`,`openBook('${d.id}')`,'','bk_'+d.id)}).join('')}</div></section>`}).join('')}`)}
+function answered(r,d){return r.a.filter((a,k)=>ready(a,d.q[k])).length}
+function ready(a,q){return q.type==='vf'?!!a.v&&a.e.length>0:!!(a.text.trim()||a.slots.every(x=>x.trim()))}
+function openBook(id){cur=DATA.find(d=>d.id===id);const r=rec(id);j=r.pos||0;page='read';r.done?report():work()}
+
+function readingPane(d,a,showKey){if(d.ext)return `<p>${'<a class="btn" target="_blank" rel="noopener noreferrer" href="'+esc(d.url)+'">Apri il testo originale ↗</a>'}</p><p>${esc(d.note)}</p>`+d.blocks.map((x,k)=>showKey?'<p>'+esc((k+1)+' · '+x)+'</p>':'<p>'+B((k+1)+' · '+esc(x),'pick('+(k+1)+')',a&&a.e.includes(k+1)?'on':'','blk'+(k+1),'aria-pressed="'+!!(a&&a.e.includes(k+1))+'"')+'</p>').join('');
+ return d.paras.map((p,k)=>'<p lang="de"><sup>§'+(k+1)+'</sup> '+p.map(n=>{if(showKey)return '<span'+(showKey.includes(n)?' class="s good"':'')+'><sup>'+n+'</sup> '+esc(d.s[n])+'</span>';let c='s';if(a&&a.e.includes(n))c+=' sel';if(showKey&&showKey.includes(n))c+=' good';return `<span role="button" tabindex="0" id="s${n}" class="${c}" aria-pressed="${!!(a&&a.e.includes(n))}" onclick="pick(${n})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();pick(${n})}"><sup>${n}</sup> ${esc(d.s[n])}</span>`}).join(' ')+'</p>').join('')}
+function pick(n){const r=rec(cur.id);if(r.done)return;const a=r.a[j];a.e=a.e.includes(n)?a.e.filter(x=>x!==n):a.e.concat(n).sort((x,y)=>x-y);save();work(true)}
+
+function qKind(q){return q.type==='vf'?'Vero o falso':q.type==='de'?'Rispondi in tedesco':'Rispondi in italiano'}
+function strategyHint(q){if(q.type==='vf')return 'Scegli la parola chiave dell’affermazione e cercala nel testo in tedesco, anche in altra forma. Poi controlla chi fa l’azione e le parole trappola (nicht, kein, ohne, nur, statt, obwohl, erst, hätte…).';
+ const t=q.t;const ask=(t.match(/\?/g)||[]).length;let w='';
+ if(q.type==='de'){if(/^(Hat|Hatte|War|Musste|Konnte|Holten|Brauchte|Lag|Interessierte|Möchte)\b/.test(t))w='La domanda comincia con il verbo: rispondi con Ja o Nein e aggiungi il dato del testo. ';else if(/^Warum/.test(t))w='Warum chiede un motivo. ';else if(/^Wie oft/.test(t))w='Wie oft chiede quante volte. ';else if(/^Wie/.test(t))w='Wie chiede il modo (come). ';else if(/^Was/.test(t))w='Was chiede che cosa. ';else if(/^Bei wem/.test(t))w='Bei wem chiede presso chi. ';
+  return w+(ask>1?'Ci sono '+ask+' richieste: scrivi '+ask+' frasi, una per ciascuna.':'Basta una frase breve.')}
+ if(q.pts===3)return 'Vale 3 punti: servono 3 informazioni diverse. Cercale nel testo e scrivile come elenco 1, 2, 3.';
+ if(/^Perché/.test(t))return 'Perché chiede un motivo. Nel testo cerca weil, da, denn, deshalb, um … zu.';
+ return 'Vale 1 punto: basta un’informazione precisa. Sottolinea la parola chiave della domanda.'}
+function hintList(d,q){const m=MODES[d.mode];const n=q.ids[0];const p=d.ext?n:d.paras.findIndex(x=>x.includes(n))+1;
+ const h=[strategyHint(q)];if(q.type==='vf'&&q.cue)h.push('Indizio sul testo: '+q.cue);
+ if(q.type==='de'&&d.mode==='G') {
+    const tips={
+      anna:['Ich habe diventa sie hat. Cerca se Anna ha ricevuto denaro.','Per i due momenti puoi iniziare con Am Anfang hatte sie e Nach einigen Wochen konnte sie.'],
+      lukas:['Puoi usare er hatte … eine Zusage. Cerca quanto tempo è passato dopo la telefonata.','Parli di Lukas. Il pronome mir diventa ihm. Cerca che cosa lo aiutava.'],
+      sofie:['Chi leggeva le storie? Usa come soggetto la persona che leggeva.','Per dire che le mancava il coraggio, fehlte mir diventa fehlte ihr.']
+    };
+    h.push(tips[d.id][q.pts-1]);
+  }
+ h.push(d.ext?'Cerca nel blocco '+p+' · '+d.blocks[p-1]+'.':'Cerca nel paragrafo §'+p+'.');
+ return h.slice(0,m.hints)}
+
+function work(keep){const d=cur,r=rec(d.id),a=r.a[j],q=d.q[j],m=MODES[d.mode];r.pos=j;
+ const hs=hintList(d,q);
+ let qa='';
+ if(q.type==='vf'){qa=`<div class="step"><b class="n">1 · Decidi</b><div class="row" role="group" aria-label="Vero o falso">${B('R · Vero (richtig)',"setV('R')",a.v==='R'?'on':'','vR','aria-pressed="'+(a.v==='R')+'"')}${B('F · Falso (falsch)',"setV('F')",a.v==='F'?'on':'','vF','aria-pressed="'+(a.v==='F')+'"')}</div></div>
+ <div class="step"><b class="n">2 · Indica la prova</b><br>Tocca nel testo ${d.ext?'il blocco':'la frase'} che lo dimostra. <span class="quiet">Selezione: ${a.e.join(', ')||'nessuna'}</span></div>`}
+ else{
+  const ta=(m.slots&&q.pts===3)?[0,1,2].map(k=>`<label>Informazione ${k+1}<input type="text" id="sl${k}" value="${esc(a.slots[k])}" oninput="setSlot(${k},this.value)" lang="it"></label>`).join(''):`<textarea id="ans" lang="${q.type==='de'?'de':'it'}" aria-label="La mia risposta" oninput="setText(this.value)">${esc(a.text)}</textarea>`;
+  let sup='';
+  if(m.frame){if(q.type==='it'&&q.pts===1)sup+=B('Avvio di frase','useFrame()',a.frame?'on':'','frameBtn');if(q.type==='de')sup+=B('Avvio di frase','useFrame()',a.frame?'on':'','frameBtn')}
+  if(m.pieces&&q.type==='de')sup+=B('Costruisci con i pezzi','togglePieces()',a.pieces?'on':'','pcBtn');
+  if(m.pieces&&q.type==='it'&&q.pts===3)sup+=B('Scegli fra 5 informazioni','togglePick()',a.pick?'on':'','pkBtn');
+  let extra='';
+  if(a.frame)extra+=`<div class="note">Avvio: <b lang="${q.type==='de'?'de':'it'}">${esc(frameOf(q))}</b></div>`;
+  if(a.pieces&&q.type==='de'){const pool=a.order||(a.order=shuffle(q.chunks.concat(distractors(q)),j*31+d.id.length));extra+=`<p class="quiet">Tocca i pezzi in ordine. Alcuni non servono.</p><div class="built" lang="de" aria-live="polite">${a.built.map(k=>esc(pool[k])).join(' ')||'…'}</div><div class="chunks" lang="de">${pool.map((c,k)=>B(esc(c),'addPiece('+k+')','','pc'+k,a.built.includes(k)?'disabled':'')).join('')}</div><div class="row">${B('Annulla ultimo','undoPiece()')}${B('Controlla l’ordine','checkPieces()')}${B('Usa questa frase','usePieces()','go')}</div><div id="pfb" aria-live="polite"></div>`}
+  if(a.pick&&q.pts===3){const pool=a.order||(a.order=shuffle(q.units.concat(q.distr),j*17+d.id.length));extra+=`<p class="quiet">Scegli le 3 informazioni che trovi nel testo, poi copiale nelle righe con parole tue o del testo.</p>`+pool.map((u,k)=>`<label class="chk"><input type="checkbox" id="pk${k}" ${a.built.includes(k)?'checked':''} onchange="togglePk(${k})"> ${esc(u)}</label>`).join('')+B('Copia nelle righe','copyPk()','go')+'<div id="pfb" aria-live="polite"></div>'}
+  qa=`<div class="step"><b class="n">1 · Trova nel testo</b><br>Tocca ${d.ext?'il blocco':'le frasi'} con l’informazione. <span class="quiet">Selezione: ${a.e.join(', ')||'nessuna'}</span></div>
+  <div class="step"><b class="n">2 · Scrivi</b>${ta}${sup?'<div class="row" style="margin-top:8px">'+sup+'</div>':''}${extra}</div>`}
+ const checks=q.type==='vf'?['Ho letto tutta la frase e controllato le parole trappola']:q.type==='de'?['Ho risposto a tutte le richieste ('+((q.t.match(/\?/g)||[]).length)+')','Ho controllato chi compie l’azione e la forma del verbo','Ho tenuto negazione e tempo del testo']:[q.pts===3?'Ho indicato tre informazioni diverse':'Ho indicato il dato richiesto','Le informazioni vengono dal testo','Ho risposto a chi/che cosa chiede la domanda'];
+ const ck=m.check?`<div class="step"><b class="n">3 · Controlla</b>${checks.map((c,k)=>`<label class="chk"><input type="checkbox" id="ck${k}" ${a.check[k]?'checked':''} onchange="setCheck(${k},this.checked)"> ${esc(c)}</label>`).join('')}</div>`:'';
+ const hint=hs.length?`<div>${hs.slice(0,a.hints).map(x=>'<p class="note">'+esc(x)+'</p>').join('')}${a.hints<hs.length?B('Indizio '+(a.hints+1)+' di '+hs.length,'moreHint()','','hintBtn'):''}</div>`:'';
+ const ex=(d.mode==='G'&&j===0)?`<p class="note">Prima volta? Rileggi l’${B('esempio svolto','go(\'home\')')} con Clara.</p>`:'';
+ render(`<div class="row">${B('‹ Letture',"go('books')")}<span class="tag">${MODES[d.mode].name} · ${esc(d.title)}</span>${B('Stampa la prova','sheet()')}</div>
+ <div class="grid"><article id="read" tabindex="-1" aria-label="Testo"><h2>${esc(d.title)}</h2><details><summary><b>Glossario</b></summary><p>${esc(d.gl)}</p></details>${readingPane(d,a)}</article>
+ <section aria-label="Domanda">${B('↑ Rileggi il testo',"$('read').focus();$('read').scrollIntoView()",'readJump')}<div class="tag">Domanda ${j+1} di 11 · ${qKind(q)} · ${q.pts} pt</div><h2 ${q.type==='de'?'lang="de"':''}>${esc(q.t)}</h2>${ex}${qa}${ck}${hint}
+ <hr><div class="row">${j?B('‹ Indietro','move(j-1)','','prevBtn'):''}${j<10?B('Avanti ›','move(j+1)','go','nextBtn'):B('Termina','finish()','go','endBtn')}</div>
+ <div class="dots" aria-label="Domande">${r.a.map((x,k)=>B((ready(x,d.q[k])?'✓':'')+(k+1),'move('+k+')',k===j?'on':'','dot'+k,'aria-label="Domanda '+(k+1)+(ready(x,d.q[k])?', risposta presente':'')+'"')).join('')}</div>
+ <p class="quiet">✓ = campi compilati. Puoi tornare su ogni domanda prima di terminare.</p></section></div>`,keep)}
+const A_=()=>rec(cur.id).a[j];
+function setV(v){A_().v=v;save();work(true)}
+function setText(t){A_().text=t;save();refreshDots()}
+function setSlot(k,t){A_().slots[k]=t;save();refreshDots()}
+function setCheck(k,v){A_().check[k]=v;save()}
+function moreHint(){A_().hints++;save();work(true)}
+function refreshDots(){const r=rec(cur.id),d=cur;r.a.forEach((x,k)=>{const b=$('dot'+k);if(b)b.textContent=(ready(x,d.q[k])?'✓':'')+(k+1)})}
+function move(k){j=k;rec(cur.id).pos=j;save();work(false);const s=document.querySelector('[aria-label=Domanda]');if(s&&innerWidth<820)s.scrollIntoView()}
+function frameOf(q){if(q.type==='it')return q.frame;
+ if(q.chunks[1]==='sie' && q.chunks[2]==='hat')return 'Ja/Nein, sie hat …';// avvio: primo pezzo di ogni frase del modello; Ja/Nein non viene rivelato
+ const out=[];let start=true;q.chunks.forEach((c,i)=>{if(start){if(c==='Ja,'||c==='Nein,'){const n=q.chunks[i+1]||'';out.push(/^(sie|er)\b/i.test(n)?'Ja/Nein, '+n+' …':'Ja/Nein, …');start=false;return}out.push(c+' …')}start=/[.?!]$/.test(c)});return out.join(' ')}
+function distractors(q){const map={'sie':'ich','er':'ich','sie hat':'ich habe','er hat':'ich habe','sie hatte':'ich hatte','er hatte':'ich hatte','sie konnte':'ich konnte','er konnte':'ich konnte','er brauchte':'ich brauchte','sie holten':'wir holten','er fuhr':'ich fuhr','sie wohnte':'ich wohnte','er durfte':'ich durfte','sie möchte':'ich möchte','er musste':'ich musste','sie musste':'ich musste'};
+ const x=[];q.chunks.forEach(c=>{const k=c.toLowerCase();if(map[k]&&!x.includes(map[k]))x.push(map[k])});const f=q.chunks[0];if(f==='Nein,')x.push('Ja,');if(f==='Ja,')x.push('Nein,');return x.slice(0,3)}
+function useFrame(){const a=A_(),q=cur.q[j];a.frame=true;save();work(true);const t=$('ans');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}}
+function togglePieces(){toggleSupport('pieces')}
+function addPiece(k){const a=A_();if(!a.built.includes(k))a.built.push(k);save();work(true)}
+function undoPiece(){A_().built.pop();save();work(true)}
+// Ogni sequenza è una variante verificata per questa consegna.
+// I numeri si riferiscono ai segmenti del modello prima del mescolamento.
+const acceptedOrders = {
+  'anna-6': [[0,3,2,1,4,5]],
+  'anna-7': [[3,4,5,6,0,1,2]],
+  'lukas-6': [[0,4,3,1,2,5]],
+  'lukas-7': [[4,5,6,7,8,0,1,2,3]],
+  'sofie-6': [[0,3,2,1,4]],
+  'sofie-7': [[3,4,5,6,7,0,1,2],[0,1,2,3,4,6,5,7]],
+  'd6': [[3,4,5,0,1,2]]
+};
+function checkOrder(key, model, selected) {
+  const versions = [model, ...(acceptedOrders[key] || []).map(order=>order.map(i=>model[i]))];
+  const matches = versions.filter(version=>selected.every((part,i)=>part===version[i]));
+  if(matches.length && selected.length===model.length) {
+    return {ok:true, text:'La frase è corretta.'};
+  }
+  if(matches.length) return {ok:false, text:'Fin qui va bene. Aggiungi i pezzi che mancano.'};
+  if(selected.some(part=>/\bich\b/i.test(part))) {
+    return {ok:false, text:'Stai raccontando l’esperienza di un’altra persona. Controlla il pezzo con ich.'};
+  }
+  if (/^(Ja|Nein),$/.test(model[0]) && selected[0] !== model[0]) {
+    return {ok:false, text:'Inizia con Ja o Nein. Il testo conferma la domanda?'};
+  }
+  return {ok:false, text:'Questa sequenza non è tra i modelli previsti. Controlla il verbo in seconda posizione e il participio alla fine. Puoi usare altre formulazioni nella risposta libera.'};
+}
+function checkPieces() {
+  const a = A_();
+  const result = checkOrder(cur.id+'-'+j, cur.q[j].chunks, a.built.map(k=>a.order[k]));
+  $('pfb').innerHTML = '<div class="'+(result.ok?'ok':'note')+'">'+esc(result.text)+
+    (result.ok?' Ora puoi usare la frase.':'')+'</div>';
+  return result.ok;
+}
+function usePieces() {
+  if(!checkPieces()) return;
+  const a = A_();
+  const next = a.built.map(k=>a.order[k]).join(' ');
+  if(a.text.trim() && a.text!==next && !confirm('Sostituire la risposta che hai scritto con la frase costruita?')) return;
+  a.text=next;
+  a.pieces=false;
+  save();
+  work(true);
+  $('ans').focus();
+}
+function toggleSupport(type) {
+  const a = A_();
+  a[type] = !a[type];
+  if(a[type]) a.used[type]=true;
+  save();
+  work(true);
+}
+function togglePick(){toggleSupport('pick')}
+function togglePk(k){const a=A_();a.built=a.built.includes(k)?a.built.filter(x=>x!==k):a.built.concat(k);save()}
+function copyPk(){const a=A_(),q=cur.q[j];if(a.built.length!==3){$('pfb').innerHTML='<div class="ko">Scegli esattamente 3 informazioni.</div>';return}const wrong=a.built.filter(k=>!q.units.includes(a.order[k])).length;
+ if(a.slots.some(value=>value.trim())&&!confirm('Sostituire le informazioni che hai scritto?'))return;
+ a.built.forEach((k,i)=>a.slots[i]=a.order[k]);save();work(true);$('pfb').innerHTML=wrong?'<div class="ko">'+wrong+' informazion'+(wrong>1?'i non sono':'e non è')+' nel testo. Ricontrolla e correggi la riga.</div>':'<div class="ok">Le tre informazioni sono nel testo.</div>'}
+
+/* ===================== CORREZIONE ===================== */
+function evid(q,a){if(!a.e.length)return 'none';const inside=a.e.filter(n=>q.ids.includes(n)).length;return inside===a.e.length?'ok':inside?'part':'no'}
+const EVL={ok:'prova pertinente',part:'prova in parte pertinente',no:'prova non pertinente',none:'nessuna prova indicata'};
+function vfPts(q,a) {
+  if(a.v!==q.v) return 0;
+  return evid(q,a)==='ok'?2:1;
+}
+function aidsFor(a) {
+  const aids = [];
+  if(a.hints) aids.push(a.hints===1?'1 indizio':a.hints+' indizi');
+  if(a.frame) aids.push('avvio di frase');
+  if(a.used.pieces) aids.push('frase a pezzi');
+  if(a.used.pick) aids.push('scelta fra 5');
+  return aids;
+}
+function answerText(a) {
+  return a.text || a.slots.map((value,i)=>value.trim()?(i+1)+'. '+value:'').filter(Boolean).join('\n');
+}
+function selfPoints(q,a) {
+  const max=a.text.trim()?q.pts:a.slots.filter(value=>value.trim()).length;
+  return Math.min(max,a.self.filter(Boolean).length);
+}
+function summary(d,r) {
+  let vf=0, open=0, free=0, answeredCount=0, found=0;
+  d.q.forEach((q,k)=>{
+    const a=r.a[k];
+    if(q.type==='vf') vf+=vfPts(q,a);
+    else open+=selfPoints(q,a);
+    if(evid(q,a)==='ok') found++;
+    if(ready(a,q)){
+      answeredCount++;
+      if(!aidsFor(a).length) free++;
+    }
+  });
+  return {vf,open,free,answeredCount,found};
+}
+function finish() {
+  const r=rec(cur.id);
+  if(!confirm('Hai completato '+answered(r,cur)+' domande su 11. Vuoi terminare e vedere i modelli?')) return;
+  r.done=true;
+  save();
+  report();
+}
+function totals() {
+  const s=summary(cur,rec(cur.id));
+  const free = s.answeredCount ? s.free+' su '+s.answeredCount : '—';
+  return `<div class="kv">
+    <div>Vero o falso con prova<b>${s.vf} / 12</b><small>Correzione automatica</small></div>
+    <div>Risposte aperte<b>${s.open} / 8</b><small>Elementi che hai spuntato</small></div>
+    <div>Prove pertinenti<b>${s.found} / 11</b><small>Frasi o blocchi selezionati</small></div>
+    <div>Senza aiuti espliciti<b>${free}</b><small>Tra le risposte complete</small></div>
+  </div><p><b>Totale con autovalutazione · ${s.vf+s.open} / 20</b><br><span class="quiet">Il programma controlla solo il vero/falso e le prove. Le risposte aperte le valuti tu: è un esercizio, non un voto.</span></p>`;
+}
+function report() {
+  const d=cur, r=rec(d.id);
+  page='read';
+  render(`<div class="row">${B('‹ Letture',"go('books')")}<span class="tag">${esc(d.title)} · Tentativo ${r.attempt}</span></div>
+    <section class="mint"><h1>Rivedi le risposte</h1>
+    <p>Nei vero o falso ricevi un punto per la scelta corretta e un altro se indichi anche una prova pertinente. Per le domande aperte, confronta la tua risposta con il modello e spunta le informazioni che hai scritto.</p>
+    <div id="totals" aria-live="polite">${totals()}</div>
+    ${(r.hist||[]).length?'<p class="quiet">Tentativi precedenti · '+r.hist.map(h=>'n. '+h.attempt+': vero/falso '+h.vf+'/12, prove '+h.found+'/11').join(' · ')+'. Dopo aver visto le soluzioni, il punteggio di un nuovo tentativo dice meno del primo.</p>':''}
+    <div class="row">${B('Stampa il riepilogo','printReport()')}${B('Riprova','retry()')}${B('Tutte le letture',"go('books')",'go')}</div></section>
+    <div class="grid"><article id="read"><h2>${esc(d.title)}</h2>
+    ${d.ext?'':'<p class="quiet">In verde le frasi utili per le risposte.</p>'}
+    ${readingPane(d,null,[...new Set(d.q.flatMap(q=>q.ids))])}</article>
+    <div>${d.q.map((q,k)=>reviewCard(d,q,r.a[k],k)).join('')}</div></div>
+    <div class="row endTotal"><strong id="scoreBottom" role="status">${scoreLabel()}</strong>${B('Torna alle letture',"go('books')",'go')}</div>`);
+}
+function scoreLabel(){
+  const s=summary(cur,rec(cur.id));
+  return 'Totale con autovalutazione · '+(s.vf+s.open)+' / 20';
+}
+function reviewCard(d,q,a,k,print=false) {
+  const evidence=evid(q,a);
+  const proofLabel=d.ext?'Blocco':'Frase';
+  const expected=q.ids.map(n=>proofLabel+' '+n).join(' · ');
+  const aids=aidsFor(a).join(', ')||'nessuno';
+  let body;
+  if(q.type==='vf') {
+    body=`<p>La tua scelta · <b>${a.v||'—'}</b> · ${vfPts(q,a)} / 2 punti</p>
+      <div class="${vfPts(q,a)===2?'ok':'note'}"><b>${q.v==='R'?'Richtig · Vero':'Falsch · Falso'}</b>. ${esc(q.cue)}</div>`;
+  } else {
+    body=`<p>La tua risposta</p><blockquote ${q.type==='de'?'lang="de"':''} style="white-space:pre-wrap">${esc(answerText(a))||'—'}</blockquote>
+      <div class="note"><b>Una risposta possibile</b><br><span ${q.type==='de'?'lang="de"':''} style="white-space:pre-wrap">${esc(q.model)}</span></div>`;
+    if(print) body+='<p>Elementi riconosciuti · '+selfPoints(q,a)+' / '+q.pts+'</p>';
+    else if(answerText(a).trim()) body+=`<p><b>Quali informazioni hai dato?</b> Puoi aver usato parole diverse.</p>
+      ${q.units.map((unit,i)=>`<label class="chk"><input type="checkbox" id="self${k}_${i}" ${a.self[i]?'checked':''} onchange="setSelf(${k},${i},this.checked)"> ${esc(unit)}</label>`).join('')}`;
+    else body+='<p>Risposta assente. Prova a formularla dopo aver letto il modello.</p>';
+  }
+  return `<section><div class="tag">${k+1} · ${qKind(q)} · Aiuti: ${esc(aids)}</div>
+    <h3 ${q.type==='de'?'lang="de"':''}>${esc(q.t)}</h3>${body}
+    <p class="quiet">Hai indicato ${a.e.join(', ')||'—'} · ${EVL[evidence]}<br>${expected}</p></section>`;
+}
+function setSelf(k,i,v) {
+  rec(cur.id).a[k].self[i]=v;
+  save();
+  $('totals').innerHTML=totals();
+  $('scoreBottom').textContent=scoreLabel();
+}
+function retry() {
+  if(!confirm('Con un nuovo tentativo ricominci questa lettura. Il punteggio di questo tentativo resta visibile nel riepilogo. Vuoi continuare?')) return;
+  const r=rec(cur.id);
+  const s=summary(cur,r);
+  (r.hist ||= []).push({attempt:r.attempt,vf:s.vf,found:s.found});
+  r.attempt++;
+  r.a=cur.q.map(newAns);
+  r.pos=0;
+  r.done=false;
+  j=0;
+  save();
+  work();
+}
+function printReport() {
+  const d=cur,r=rec(d.id);
+  printIt('<h1>'+esc(d.title)+' · Tentativo '+r.attempt+'</h1>'+totals()+d.q.map((q,k)=>reviewCard(d,q,r.a[k],k,true)).join(''));
+}
+function sheet(){const d=cur;printIt(`<p>Lesen · Nome ______________________ Data __________</p><h1>${esc(d.title)}</h1>`+(d.ext?'<p>'+esc(d.url)+'</p><p>'+esc(d.note)+'</p>':d.paras.map(p=>'<p>'+p.map(n=>d.s[n]).join(' ')+'</p>').join(''))+'<p><i>'+esc(d.gl)+'</i></p>'+
+ '<h2 class="new">1 · Leggi il testo, scegli vero o falso e sottolinea nel testo dove trovi l’informazione. ___ / 12</h2>'+d.q.filter(q=>q.type==='vf').map((q,k)=>'<p>'+(k+1)+'. '+esc(q.t)+' &nbsp; R ☐ &nbsp; F ☐</p>').join('')+
+ '<h2>2 · Rispondi alle domande in tedesco ___ / 3</h2>'+d.q.filter(q=>q.type==='de').map((q,k)=>'<p>'+(k+1)+'. '+esc(q.t)+' ('+q.pts+' pt)</p>'+'<div class="line"></div>'.repeat(q.pts+1)).join('')+
+ '<h2>Rispondi in italiano ___ / 5</h2>'+d.q.filter(q=>q.type==='it').map((q,k)=>'<p>'+(k+3)+'. '+esc(q.t)+' ('+q.pts+' pt)</p>'+'<div class="line"></div>'.repeat(q.pts+1)).join('')+'<h2>Totale ___ / 20</h2>')}
+
+function resetAll() {
+  if(!confirm('Eliminare le risposte e i progressi di Lesen salvati in questo browser?'))return;
+  db={big:db.big,drill:{},reads:{}};
+  di=0;
+  dstate={};
+  cur=null;
+  Object.keys(lessonNotes).forEach(key=>delete lessonNotes[key]);
+  lessonIndex=0;
+  save();
+  home();
+}
+const sourceLinks=['https://www.uni-koeln.de/sites/international/aaa/93/93pdf/EB_Praktika/Praktika_2025/93pdf_EB_Goethe_Institut_Lyon_Frankreich.pdf','https://zib.jura.uni-koeln.de/sites/zib/Dateien/erfahrungsberichte/2024_25_EB_Rom_anonymisiert_1.pdf','https://www.uni-koeln.de/sites/international/aaa/93/93pdf/Erasmus_Erfahrungsberichte/Erasmus_Erfahrungsberichte_2025/Erasmus_EB_Juni2025/OErebro_University_OErebro_Schweden.pdf'].concat(DATA.filter(entry=>entry.ext).map(entry=>entry.url));
+$('sources').innerHTML=sourceLinks.map((url,i)=>'<a class="btn" target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+['Lione','Roma','Örebro','Dublino','Oviedo'][i]+' ↗</a>').join('');
+$('fontBtn').setAttribute('aria-pressed',!!db.big);
+document.body.classList.toggle('big',!!db.big);
+home();
+</script>
+</body>
+</html>
