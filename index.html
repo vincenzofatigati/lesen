@@ -160,7 +160,7 @@ P Zwei Kollegen aus der Werkstatt habe ich auf einer Messe in der Schule kenneng
 P An meinem ersten Arbeitstag durfte ich an einem alten Fahrrad aus der Werkstatt üben. Ich war ziemlich nervös. Meine Ausbilderin Nele hat mir die Werkzeuge gezeigt. Ihre Namen waren neu für mich. Deshalb habe ich Fotos von den Werkzeugen gemacht und die Namen unter die Bilder geschrieben.
 P Am Freitag ist ein Junge mit seinem Vater in die Werkstatt gekommen. Sein Fahrrad war blau und hatte eine gelbe Klingel. Ich habe zuerst den Sattel etwas höher gestellt. Dann habe ich Luft in die Reifen gepumpt. Zum Schluss habe ich ein neues Licht montiert. Nele hat alles kontrolliert.
 P Am Anfang konnte ich den Kunden nur mit Neles Hilfe etwas erklären. Jetzt kann ich ihre Fragen oft allein beantworten. Auch mein Opa kommt manchmal in die Werkstatt. Letzte Woche hat er mich zum ersten Mal um Hilfe gebeten!
-G Ausbildung = formazione professionale · Werkstatt = officina · Bewerbung = candidatura · Ausbilderin = formatrice · Werkzeug = attrezzo · Reifen = pneumatico · Klingel = campanello · Sattel = sella · montieren = montare
+G Ausbildung = formazione professionale · Werkstatt = officina · Messe = fiera di orientamento · Bewerbung = candidatura · Ausbilderin = formatrice · Werkzeug = attrezzo · Reifen = pneumatico · Klingel = campanello · Sattel = sella · montieren = montare
 V R|Lena ha imparato dal nonno a cambiare una gomma.|Cerca chi le ha mostrato come si fa.|Mein Opa hat mir
 V F|Lena ha conosciuto i due colleghi direttamente in officina.|Cerca il luogo in cui si sono incontrati.|auf einer Messe
 V F|Per candidarsi, Lena ha spedito una lettera per posta.|Controlla come ha inviato la candidatura.|per E-Mail
@@ -178,8 +178,8 @@ P Meine Freundin Lisa hat mich gestern gefragt, warum ich nach meinem Schulabsch
 P Ich mache eine Ausbildung zum Floristen. Bei meiner dualen Ausbildung lerne ich an zwei Orten. Montags und dienstags besuche ich die Berufsschule. An den anderen drei Arbeitstagen bin ich im Blumenladen meiner Chefin Frau Roth. Jeden Monat bekomme ich Geld vom Betrieb.
 P In meiner Klasse sind wir zwölf. Wir arbeiten in verschiedenen Geschäften. Im Unterricht lernen wir zum Beispiel die Namen der Pflanzen. Auch Mathe ist wichtig. Am Dienstag haben wir den Preis für einen Blumenstrauß berechnet. In der Pause habe ich mit Lisa telefoniert und ihr von der Aufgabe erzählt.
 P Schon am nächsten Morgen konnte ich das im Laden ausprobieren. Ein Kunde wollte Blumen für seine Schwester kaufen. Sie hatte Geburtstag und ihre Lieblingsfarbe ist Gelb. Der Kunde wollte höchstens zwanzig Euro ausgeben. Ich habe gelbe Blumen ausgesucht, den Preis berechnet und den Strauß gebunden. Frau Roth hat den Strauß in Papier eingepackt.
-P Mein Bruder macht auch eine duale Ausbildung. Bei ihm ist der Stundenplan anders. Er geht mehrere Wochen lang jeden Tag zur Berufsschule. Danach arbeitet er wieder für einige Wochen im Betrieb. Für mich ist der Wechsel in jeder Woche praktisch, weil ich im Laden gleich vieles aus dem Unterricht ausprobieren kann.
-G Schulabschluss = diploma · Florist = fiorista · dual = in due luoghi di formazione · Berufsschule = scuola professionale · Betrieb = azienda · Blumenstrauß = mazzo di fiori · berechnen = calcolare · höchstens = al massimo · binden = legare, comporre
+P Mein Bruder macht auch eine duale Ausbildung. Bei ihm ist der Stundenplan anders. Er geht mehrere Wochen lang jeden Tag zur Berufsschule. Danach arbeitet er wieder für einige Wochen im Betrieb. Ich finde den wöchentlichen Wechsel praktisch, weil ich im Laden gleich vieles aus dem Unterricht ausprobieren kann.
+G Schulabschluss = titolo di studio · Florist = fiorista · dual = in due luoghi di formazione · Berufsschule = scuola professionale · Betrieb = azienda · Blumenstrauß = mazzo di fiori · berechnen = calcolare · höchstens = al massimo · binden = comporre · wöchentlich = settimanale
 V F|Emil ha smesso di andare a scuola dopo aver iniziato la formazione.|Cerca che cosa continua a fare Emil mentre impara il mestiere.|gehe weiter zur Schule;Montags und dienstags besuche
 V R|L’azienda paga Emil ogni mese.|Controlla sia chi paga sia con quale frequenza.|Jeden Monat bekomme
 V F|Tutti i compagni di Emil lavorano nello stesso negozio.|Cerca un aggettivo che confronta i negozi.|verschiedenen Geschäften
@@ -282,8 +282,25 @@ function parse(raw){return raw.trim().split(/\n\s*\n/).map(b=>{const L=b.split('
   else if(t==='I'){const f=x.split('|');if(f[0]==='3')R.q.push({type:'it',pts:3,t:f[1],units:f[2].split(';'),model:f[2].split(';').map((u,k)=>(k+1)+'. '+u).join('\n'),keys:f[3].split(';'),distr:f[4].split(';')});
    else R.q.push({type:'it',pts:1,t:f[1],model:f[2],units:[f[3]],keys:f[4].split(';'),frame:f[5]})}}
  R.ext=!!R.url;
- R.q.forEach(q=>{q.ids=R.ext?q.keys.map(Number):[...new Set(q.keys.flatMap(k=>{const m=R.s.map((s,i)=>s.includes(k)?i:-1).filter(i=>i>0);if(m.length!==1)console.warn(R.id,'chiave',k,m.length);return m}))]});
+ const findEvidence=k=>{
+   const matches=R.s.map((s,i)=>s.includes(k)?i:-1).filter(i=>i>0);
+   if(matches.length!==1)console.warn(R.id,'chiave',k,matches.length);
+   return matches;
+ };
+ R.q.forEach(q=>{
+   q.ids=R.ext?q.keys.map(Number):[...new Set(q.keys.flatMap(findEvidence))];
+   const extra=contextEvidence[id]?.[q.keys[0]];
+   q.contextIds=extra?findEvidence(extra):[];
+ });
  return R})}
+// Una frase di contesto può accompagnare la prova decisiva, ma da sola non basta.
+// Usiamo frammenti univoci per mantenere i riferimenti se cambia la numerazione.
+const contextEvidence = {
+  anna: {'in einem Restaurant gearbeitet':'So konnte ich genug Geld'},
+  ben: {'Alle achtzehn Flaschen':'Laut Lieferschein sollten'},
+  emil: {'in Papier eingepackt':'den Strauß gebunden'},
+  mila: {'ganz allein berechnet':'nur kurz auf meinen Zettel'}
+};
 const DATA=parse(RAW);
 
 /* Profili di aiuto per livello. hints = numero massimo di indizi; frame/pieces = supporti alla produzione; slots = tre righe numerate per la domanda da 3 punti */
@@ -598,7 +615,9 @@ function strategyHint(q){if(q.type==='vf')return 'Scegli la parola chiave dell�
  if(/^Perché/.test(t))return 'Perché chiede un motivo. Nel testo cerca weil, da, denn, deshalb, um … zu.';
  return 'Vale 1 punto: basta un’informazione precisa. Sottolinea la parola chiave della domanda.'}
 function hintList(d,q){const m=MODES[d.mode];const n=q.ids[0];const p=d.ext?n:d.paras.findIndex(x=>x.includes(n))+1;
- const h=[strategyHint(q)];if(q.type==='vf'&&q.cue)h.push('Indizio sul testo: '+q.cue);
+ const h=[d.id==='samir' && q.keys.includes('der letzte Bus')
+   ? 'Cerca Bus e leggi che cosa succede dopo il riordino (nach dem Aufräumen).'
+   : strategyHint(q)];if(q.type==='vf'&&q.cue)h.push('Indizio sul testo: '+q.cue);
  if(q.type==='de'&&d.mode==='G') {
     const tips={
       anna:['Ich habe diventa sie hat. Cerca se Anna ha ricevuto denaro.','Per i due momenti puoi iniziare con Am Anfang hatte sie e Nach einigen Wochen konnte sie.'],
@@ -623,7 +642,7 @@ function work(keep){const d=cur,r=rec(d.id),a=r.a[j],q=d.q[j],m=MODES[d.mode];r.
   if(m.pieces&&q.type==='it'&&q.pts===3)sup+=B('Scegli fra 5 informazioni','togglePick()',a.pick?'on':'','pkBtn');
   let extra='';
   if(a.frame)extra+=`<div class="note">Avvio: <b lang="${q.type==='de'?'de':'it'}">${esc(frameOf(q))}</b></div>`;
-  if(a.pieces&&q.type==='de'){const pool=a.order||(a.order=shuffle(q.chunks.concat(distractors(q)),j*31+d.id.length));extra+=`<p class="quiet">Tocca i pezzi in ordine. Alcuni non servono.</p><div class="built" lang="de" aria-live="polite">${a.built.map(k=>esc(pool[k])).join(' ')||'…'}</div><div class="chunks" lang="de">${pool.map((c,k)=>B(esc(c),'addPiece('+k+')','','pc'+k,a.built.includes(k)?'disabled':'')).join('')}</div><div class="row">${B('Annulla ultimo','undoPiece()')}${B('Controlla l’ordine','checkPieces()')}${B('Usa questa frase','usePieces()','go')}</div><div id="pfb" aria-live="polite"></div>`}
+  if(a.pieces&&q.type==='de'){const pool=a.order||(a.order=shuffle(q.chunks.concat(distractors(q)),j*31+d.id.length));extra+=`<p class="quiet">Tocca i pezzi in ordine. ${pool.length>q.chunks.length?'Alcuni non servono.':'Usa tutti i pezzi.'}</p><div class="built" lang="de" aria-live="polite">${a.built.map(k=>esc(pool[k])).join(' ')||'…'}</div><div class="chunks" lang="de">${pool.map((c,k)=>B(esc(c),'addPiece('+k+')','','pc'+k,a.built.includes(k)?'disabled':'')).join('')}</div><div class="row">${B('Annulla ultimo','undoPiece()')}${B('Controlla l’ordine','checkPieces()')}${B('Usa questa frase','usePieces()','go')}</div><div id="pfb" aria-live="polite"></div>`}
   if(a.pick&&q.pts===3){const pool=a.order||(a.order=shuffle(q.units.concat(q.distr),j*17+d.id.length));extra+=`<p class="quiet">Scegli le 3 informazioni che trovi nel testo, poi copiale nelle righe con parole tue o del testo.</p>`+pool.map((u,k)=>`<label class="chk"><input type="checkbox" id="pk${k}" ${a.built.includes(k)?'checked':''} onchange="togglePk(${k})"> ${esc(u)}</label>`).join('')+B('Copia nelle righe','copyPk()','go')+'<div id="pfb" aria-live="polite"></div>'}
   qa=`<div class="step"><b class="n">1 · Trova nel testo</b><br>Tocca ${d.ext?'il blocco':'le frasi'} con l’informazione. <span class="quiet">Selezione: ${a.e.join(', ')||'nessuna'}</span></div>
   <div class="step"><b class="n">2 · Scrivi</b>${ta}${sup?'<div class="row" style="margin-top:8px">'+sup+'</div>':''}${extra}</div>`}
@@ -658,11 +677,11 @@ function undoPiece(){A_().built.pop();save();work(true)}
 // Ogni sequenza è una variante verificata per questa consegna.
 // I numeri si riferiscono ai segmenti del modello prima del mescolamento.
 const acceptedOrders = {
-  'anna-6': [[0,3,2,1,4,5]],
+  'anna-6': [[0,3,2,1,4,5],[0,1,2,4,3,5]],
   'anna-7': [[3,4,5,6,0,1,2]],
   'lukas-6': [[0,4,3,1,2,5]],
-  'lukas-7': [[4,5,6,7,8,0,1,2,3]],
-  'lena-7': [[4,5,6,7,8,0,1,2,3],[0,1,2,3,4,5,7,6,8]],
+  'lukas-7': [[4,5,6,7,8,0,1,2,3],[0,1,2,3,4,5,7,6,8],[4,5,7,6,8,0,1,2,3]],
+  'lena-7': [[4,5,6,7,8,0,1,2,3],[0,1,2,3,4,5,7,6,8],[4,5,7,6,8,0,1,2,3]],
   'd6': [[3,4,5,0,1,2]]
 };
 function checkOrder(key, model, selected) {
@@ -678,7 +697,7 @@ function checkOrder(key, model, selected) {
   if (/^(Ja|Nein),$/.test(model[0]) && selected[0] !== model[0]) {
     return {ok:false, text:'Inizia con Ja o Nein. Che cosa dice il testo?'};
   }
-  return {ok:false, text:'Questa sequenza non è tra i modelli previsti. Controlla il verbo in seconda posizione e il participio alla fine. Puoi usare altre formulazioni nella risposta libera.'};
+  return {ok:false, text:'Il programma non riconosce questo ordine. Rileggi la frase e controlla chi compie l’azione e dove va il verbo. Puoi anche scrivere la tua risposta nel riquadro.'};
 }
 function checkPieces() {
   const a = A_();
@@ -712,8 +731,15 @@ function copyPk(){const a=A_(),q=cur.q[j];if(a.built.length!==3){$('pfb').innerH
  a.built.forEach((k,i)=>a.slots[i]=a.order[k]);save();work(true);$('pfb').innerHTML=wrong?'<div class="ko">'+wrong+' informazion'+(wrong>1?'i non sono':'e non è')+' nel testo. Ricontrolla e correggi la riga.</div>':'<div class="ok">Le tre informazioni sono nel testo.</div>'}
 
 /* ===================== CORREZIONE ===================== */
-function evid(q,a){if(!a.e.length)return 'none';const inside=a.e.filter(n=>q.ids.includes(n)).length;return inside===a.e.length?'ok':inside?'part':'no'}
-const EVL={ok:'prova pertinente',part:'prova in parte pertinente',no:'prova non pertinente',none:'nessuna prova indicata'};
+function evid(q,a){
+  if(!a.e.length)return 'none';
+  const direct=a.e.some(n=>q.ids.includes(n));
+  const relevant=a.e.every(n=>q.ids.includes(n)||q.contextIds.includes(n));
+  if(direct)return relevant?'ok':'part';
+  if(a.e.some(n=>q.contextIds.includes(n)))return 'context';
+  return 'no';
+}
+const EVL={context:'hai trovato un dettaglio utile, ma manca la frase che dimostra la risposta',ok:'prova pertinente',part:'prova in parte pertinente',no:'prova non pertinente',none:'nessuna prova indicata'};
 function vfPts(q,a) {
   if(a.v!==q.v) return 0;
   return evid(q,a)==='ok'?2:1;
@@ -786,7 +812,10 @@ function scoreLabel(){
 function reviewCard(d,q,a,k,print=false) {
   const evidence=evid(q,a);
   const proofLabel=d.ext?'Blocco':'Frase';
-  const expected=q.ids.map(n=>proofLabel+' '+n).join(q.type==='vf'?' oppure ':' · ');
+  const direct=q.ids.map(n=>proofLabel+' '+n).join(q.type==='vf'?' oppure ':' · ');
+  const expected=q.contextIds.length
+    ? direct+' (prova decisiva) · '+q.contextIds.map(n=>proofLabel+' '+n).join(', ')+' (contesto facoltativo)'
+    : direct;
   const aids=aidsFor(a).join(', ')||'nessuno';
   let body;
   if(q.type==='vf') {
